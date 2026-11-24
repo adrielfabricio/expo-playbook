@@ -66,7 +66,7 @@ Both: `src/app/` is routes only · dependencies flow downward · one door to dat
 - kebab-case files; `use-x.ts` named-export hooks; utils as default namespaces → `xUtils`; UI public barrel for screens/hooks, direct paths inside the UI folder.
 - `strict` TS; no `any`, `!`, `enum`; `function` declarations; file layout order (ch. 05).
 - `Typography` + i18n for all text; tokens only; `styles.ts` default export; no style objects in render.
-- `useDialogStore` + `DialogHost`, never `Alert.alert`; role + label on every interactive element; status never by color alone; `count > 0 &&`.
+- `useDialogStore` + `DialogHost`, never `Alert.alert`; role + label on every interactive element; status never by color alone; `{cond && <X />}` with a boolean left side (`count > 0 &&`, `!!error &&`), never `? <X /> : null`.
 - Loading / error / empty on every data surface; never a raw backend message.
 - No server state mirrored into Zustand; `create<T>()(…)`; RHF only with `Controller`.
 - FlashList v2 + memo rows; `expo-image`; Sentry only through the monitoring module, `sendDefaultPii: false`.

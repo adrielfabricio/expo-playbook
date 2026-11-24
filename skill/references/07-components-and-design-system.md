@@ -97,7 +97,14 @@ A plan names the component it reuses or extends, and for each new component it s
 
 ### Conditional JSX
 
-Prefer `{condition && <Node />}` over `condition ? <Node /> : null`. Keep a ternary only when there are two real branches. **Guard non-booleans explicitly**: `{count > 0 && …}`, `{average !== null && …}` — `{count && …}` renders `0`, and a bare number outside `<Text>` crashes on native. Use a fragment only for several siblings.
+Render-or-nothing is **always** `{condition && <Node />}` — never `condition ? <Node /> : null`. A ternary is only for two real branches (`a ? <A /> : <B />`). This applies to JSX children; a component's own `return` keeps `null` (`if (!x) return null;`).
+
+**The left side must be a boolean.** `{count && …}` renders `0`, `{label && …}` renders `""`, and a bare string or number outside `<Text>` crashes on native. So a value that can be a string, number or `ReactNode` is guarded:
+
+- a comparison when the absent value is specific: `{count > 0 && …}`, `{average !== null && …}`, `{photoUrl !== undefined && …}`;
+- `!!` when empty also means absent: `{!!error && <Typography …>{error}</Typography>}`, `{celebration === null && !!ageLabel && …}`.
+
+Booleans, objects, functions and `undefined`/`null`-only unions need no guard (`{isHolder && …}`, `{pet && …}`, `{onRetry && !!retryLabel && …}`). Use a fragment only for several siblings.
 
 ### Text and copy
 

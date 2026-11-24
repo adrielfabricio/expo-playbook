@@ -20,7 +20,7 @@ Precedence: cross-project ADRs → project ADRs → expo-playbook → project `A
 - All text through `Typography` + i18n keys (both locale files); no hex, font size or spacing literal outside the theme; `styles.ts` default-exports `StyleSheet.create` (or `createStyles(theme)` for dynamic themes); no style objects created during render.
 - Never `Alert.alert` — `useDialogStore` + `DialogHost`. One-off feedback is a toast.
 - Interactive elements: `accessibilityRole` + translated `accessibilityLabel`; status never by color alone; touch targets ≥ `MIN_TOUCH_TARGET`.
-- Conditional JSX guards non-booleans explicitly (`count > 0 &&`).
+- Conditional JSX is `{cond && <X />}`, never `cond ? <X /> : null` (a ternary only for two real branches). The left side must be boolean: guard strings, numbers and `ReactNode` with a comparison or `!!` (`count > 0 &&`, `!!error &&`).
 - Every data surface handles loading, error and empty; never surface a raw backend message.
 - Server state with a cache is never mirrored into Zustand. `create<T>()((set) => …)`.
 - react-hook-form only with `Controller`; Zod at trust boundaries only; validation messages are i18n keys.
