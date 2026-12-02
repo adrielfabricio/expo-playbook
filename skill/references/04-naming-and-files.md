@@ -60,7 +60,7 @@ There are exactly four kinds of `index.ts`, each with a purpose. No other file r
 | --- | --- | --- | --- |
 | **UI public barrel** | `components/index.ts` (layered) or `shared/ui/index.ts` (feature-based) | Screens and hooks | Lists components consumed outside the folder: `export { default as Button } from "./button";` plus `export type { ButtonProps }`. **Inside the folder, import siblings by direct path** (`@/shared/ui/typography`) — never through the barrel (require cycles). |
 | **Utils barrel** | `utils/index.ts` (layered), `shared/utils/index.ts`, `features/<f>/utils/index.ts` | Everyone outside that folder | Only `export { default as fooUtils } from "./foo.utils";`. Never re-exports named helpers or types. Inside the folder, import siblings by direct path. |
-| **Feature public API** | `features/<f>/index.ts` | `app/` and other features | Explicit list with a "why public" comment per symbol; never `export *`. See [03](03-architecture-feature-based.md#the-public-api-indexts-is-a-decision). |
+| **Feature public API** | `features/<f>/index.ts` | `app/` and other features | Explicit list of named exports, no comments; never `export *`. See [03](03-architecture-feature-based.md#the-public-api-indexts-is-a-decision). |
 | **Module entry point** | A folder that is one module: `core/theme/`, `core/i18n/`, `core/supabase/`, `services/firebase/` | Anyone allowed by the layer rules | Exposes that module's API (`export { colors, spacing } from "./…"`). Not a convenience re-export of unrelated files. |
 
 Register a component in the UI barrel only when something outside the folder consumes it. A component imported only by its siblings stays out of the barrel.

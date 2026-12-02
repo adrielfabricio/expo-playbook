@@ -20,7 +20,7 @@ last_updated: 2026-11-10
 - `owner` and `extra.eas.projectId` are written in the config, not read from env: EAS CLI does not read `.env`.
 - `ios.config.usesNonExemptEncryption: false` (or `ITSAppUsesNonExemptEncryption`) when the app only uses HTTPS, so builds are not held at export compliance.
 - Permissions: declare what is used; list in `android.blockedPermissions` what dependencies would merge in but the app must not request (check the generated manifest for `tools:node="remove"`).
-- Values that cannot import tokens (splash/background colors) repeat the token with a comment.
+- Values that cannot import tokens (splash/background colors) repeat the token; the config function's docstring names it.
 
 Template: [`templates/app.config.ts`](../templates/app.config.ts).
 

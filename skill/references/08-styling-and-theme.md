@@ -23,7 +23,7 @@ core/theme/
   index.ts           module entry point
 ```
 
-`app.config.ts` cannot import from `src/` (it runs in the Expo CLI), so the splash/background colors repeated there carry a comment naming the token they mirror.
+`app.config.ts` cannot import from `src/` (it runs in the Expo CLI), so the splash/background colors are repeated there; the config function's docstring names the tokens they mirror.
 
 ## Canonical token names
 

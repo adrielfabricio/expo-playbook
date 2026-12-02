@@ -26,7 +26,7 @@ Precedence: cross-project ADRs → project ADRs → expo-playbook → project `A
 - react-hook-form only with `Controller`; Zod at trust boundaries only; validation messages are i18n keys.
 - Long lists use FlashList v2 (no size-estimation props) with memoised rows. Images use `expo-image`.
 - Sentry is imported only by the monitoring module; `sendDefaultPii: false`.
-- Comments: none by default; JSDoc in English for a non-obvious constraint only; never cite Speckit artifacts.
+- Comments: none by default. The only comment allowed is a JSDoc docstring in English directly above a **function, component, hook or class**, and only when the code cannot say it (a non-obvious constraint, a complex business rule). Never on types, interfaces, fields, constants, object members or barrel exports, and never inside a body (no inline or trailing `//`): move what matters into the docstring of the function that applies it. Exceptions: tool pragmas (`@jest-environment`, `@ts-expect-error` with its reason) and generated-file banners. Never cite Speckit artifacts.
 - Markdown: never hard-wrap prose — one line per paragraph, list item or blockquote.
 - Do not commit, push, tag, build for stores or deploy unless asked — hand over the commands.
 - Do not bump a dependency as a side effect; `npx expo install` for Expo packages.

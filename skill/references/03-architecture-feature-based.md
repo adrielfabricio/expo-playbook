@@ -83,7 +83,7 @@ Create a subfolder only when there is something to put in it. Never create empty
 ## The public API (`index.ts`) is a decision
 
 - List every symbol explicitly. **Never `export *`.**
-- Each export carries a one-line comment saying **why it is public** (which consumer needs it). A growing barrel is a signal to read, not a formality.
+- Each export is listed by name, with no comment (see [06](06-typescript.md#comments)); before adding one, check which consumer needs it. A growing barrel is a signal to read, not a formality.
 - Write `index.ts` last, after the feature works.
 - Inside the feature, import siblings by **relative path**, never through the feature's own barrel (self-import cycle).
 - Tests import internals directly; a test never widens the public API.

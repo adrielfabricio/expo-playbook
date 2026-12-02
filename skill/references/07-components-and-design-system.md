@@ -60,7 +60,7 @@ Every tappable surface is a `Touchable` (or a primitive built on it): it takes t
 - A `Dialog` is for confirming an action (above all a destructive one) or an error the user must read — **never a menu of choices**. Buttons are stacked full width: the action first (`danger` when it destroys), the back-away action below. Every action dismisses the dialog before it runs; an action with no `onPress` only dismisses. Keep what the message names in state until the dialog has faded out.
 - A "three dots" in a row or header opens an **`ActionSheet`**: grouped rows with icons, the destructive action last in a "Manage" group. A list and its detail screen open the same sheet, built once in a `actionSheetUtils` module. A pressed row runs **after** the sheet closes, so a dialog, another sheet or a navigation never stacks on it.
 - A one-off result is a **toast** (`toastUtils`), not a dialog.
-- Bottom sheets go through `AppBottomSheet`; heights come from `SHEET_SNAP_POINTS` (`compact` 50/70%, `list` 70/90%, `full` 85%), chosen by what the sheet holds. A bespoke literal needs a comment saying why. Open with `ref.present()`; never mount a sheet conditionally.
+- Bottom sheets go through `AppBottomSheet`; heights come from `SHEET_SNAP_POINTS` (`compact` 50/70%, `list` 70/90%, `full` 85%), chosen by what the sheet holds. A bespoke literal needs its reason in the docstring of the component that uses it. Open with `ref.present()`; never mount a sheet conditionally.
 
 ## Component rules
 
