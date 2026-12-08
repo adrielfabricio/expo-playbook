@@ -10,6 +10,7 @@ One or two sentences per entry: what changed and its effect. Details live in the
 Maintenance with no effect on the app or its tooling (dotfiles, formatting, dev-only deps) stays out.
 Cutting a version: rename [Unreleased] to [X.Y.Z] - YYYY-MM-DD, open a new [Unreleased],
 update the links below, commit as `chore(release): X.Y.Z`, tag vX.Y.Z.
+Before the first tag, [unreleased] points at commits/main; the first cut version links to releases/tag/v1.0.0.
 -->
 
 ## [Unreleased]

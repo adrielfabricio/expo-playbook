@@ -6,6 +6,7 @@ All notable changes to the expo-playbook. Format based on [Keep a Changelog](htt
 
 ### Added
 
+- Release notes and changelog shape (chapter 16, `templates/release-notes.md`, `templates/CHANGELOG.md`): `## X.Y.Z — YYYY-MM-DD` per version (`— not yet released` before the cut), `### <Language> (<locale>)` per locale with the source locale first, one opening line and plain bullets, no App Store notes for a first version; changelog groups without blank lines and link references from `commits/main` before the first tag.
 - `expo-playbook` skill: 23 chapters (`skill/references/00`–`22`), always-on rules (`skill/rules/`) and templates for `CLAUDE.md`, `AGENTS.md` and the canonical config files.
 - `expo-audit` skill (`/expo-audit`): a conformance scan (`skill-audit/scripts/audit.mjs`, markdown / `--json` / `--ci` / `--write`) plus judgment checks, writing an actionable report to the app's `docs/audits/`.
 - MIT license.

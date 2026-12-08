@@ -4,7 +4,7 @@ chapter: 16
 tags: [eas, environments, app-config, env-vars, secrets, builds, versioning, changelog, release-notes, stores]
 applies_to: ["app.config.ts", "eas.json", ".env.example", "CHANGELOG.md", "docs/release-notes.md", "package.json"]
 related: [13-errors-and-observability.md, 15-tooling-and-config.md, 17-git-and-collaboration.md, 18-documentation-system.md]
-last_updated: 2026-11-10
+last_updated: 2026-12-08
 ---
 
 # Environments, builds and releases
@@ -68,8 +68,12 @@ npm run upload:android        # eas submit --path … → Play internal track, d
 ## Versioning and release
 
 - `version` in `app.config.ts` follows **SemVer**: a fix bumps the patch, a new capability the minor. It is the version people see; one version may carry several builds.
-- **`CHANGELOG.md`** follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), in **English**, for developers: entries under `## [Unreleased]`, groups in the order `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`; each entry says in one or two sentences what changed and its effect. Maintenance with no effect on the app (dotfiles, formatting, dev-only deps) stays out. Until a version has reached a store, changes edit that version's `Added` entries.
-- **`docs/release-notes.md`** holds the stores' "What's new" text: user-facing, in the app's locales (every locale the app ships), **≤ 500 characters per language** (Play Console's limit), counted with `wc -m`. Never write a note for a version already shipped and closed.
+- **`CHANGELOG.md`** follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), in **English**, for developers: entries under `## [Unreleased]`, groups in the order `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`; each entry says in one or two sentences what changed and its effect. Maintenance with no effect on the app (dotfiles, formatting, dev-only deps) stays out. Until a version has reached a store, changes edit that version's `Added` entries. Sub-bullets group the entries of one large change; a group's list has no blank lines inside it. Link references sit at the end: `[unreleased]` points at `compare/vX.Y.Z...HEAD`, or at `commits/main` before the first tag, and each cut version gets its own (`compare/` from the previous tag, `releases/tag/v1.0.0` for the first).
+- **`docs/release-notes.md`** holds the stores' "What's new" text: user-facing, in the app's locales (every locale the app ships), **≤ 500 characters per language** (Play Console's limit), counted with `wc -m`. Never write a note for a version already shipped and closed. Its shape is fixed so people and scripts read it the same way ([template](../templates/release-notes.md)):
+  - `## X.Y.Z — YYYY-MM-DD` per version, newest first; a version not yet cut reads `## X.Y.Z — not yet released`.
+  - `### <Language> (<locale>)` per locale (`### Português (pt-BR)`), the source locale first; a script that sends the notes to a store (EAS Metadata, a store check) takes the locale from the parentheses.
+  - One opening line ("In this update:", or the first-release line), then plain bullets about what a person can do; a fix reads "Fixed: …". No code blocks, no internal names.
+  - The App Store has no "What's New" for an app's first version: 1.0.0's notes go to Google Play only.
 - **Cutting a version is one commit**, `chore(release): X.Y.Z`, that renames `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD`, opens a fresh `[Unreleased]`, updates compare links, bumps `version` (and any README badge), and adds the release notes. A release branch is deleted after the merge, so build from the commit that lands on `main` and tag that commit `vX.Y.Z` after the upload, then push the tag: a tag made on the branch is orphaned by a squash merge. A problem found before the upload is fixed on `main` and rebuilt under the same version. A tag is never moved; once a version has shipped, a change to the code is a new patch version.
 - Store review prompts (`expo-store-review`) are asked only after a positive moment, through one service with explicit rules (minimum opens, days, spacing, yearly cap) — never on launch or from a screen directly.
 
