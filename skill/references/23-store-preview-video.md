@@ -49,6 +49,18 @@ The reference implementation is the `store/video-generator/` of the family's app
 4. **Compose** in [Remotion](https://www.remotion.dev): `data.ts` holds each scene's `rate`, `tail` and camera keys, and the captions per locale; `brand.ts` the colors and fonts; `Footage` draws the clip under the camera with the ripples; `AppPreview`, `Promo` and `Thumbnail` are the three compositions, one of each per locale. Preview live with `npx remotion studio src/index.ts`.
 5. **Render** (`render.sh [locale …]`): the three files per locale into `store-assets/`, with `--enforce-audio-track` (App Store Connect rejects a video with no audio track).
 
+### Recording traps (Expo development build)
+
+| Trap | What to do |
+| --- | --- |
+| Metro reloads the app mid-scene ("Refreshing…") when the recorder writes a file inside the project | Keep `raw/` and `public/clips/` outside the project (a symlink to a folder outside the repository) |
+| The environment bar of a non-production build and the LogBox "Open debugger" toast show in the footage | For the session only, hide the bar and call `LogBox.ignoreAllLogs()`, start Metro with `--no-dev --minify`, and revert the edit afterwards; never commit it |
+| `simctl recordVideo` writes a frame only when the screen changes, so a still ending is lost | After the end mark, change the status bar clock (`simctl status_bar … --time 9:42`) to flush the last frame, restore 9:41, and cut with output-side `trim` before the change (`trim=end=…,fps=30:round=down`); input-side `-to` with the `fps` filter can pull in the flush frame |
+| A landscape screen records as a portrait buffer with a rotation flag | ffmpeg applies the rotation; in the portrait preview show it full width with the camera moving inside it, on the promo a landscape phone |
+| Typing one character at a time shows the short-query notice ("no results for 'Ma'") | Type the first characters of a query in one call, then the rest one by one |
+| A row whose thumbnail and title are separate buttons with the same label | Pick the element by position (the title is the one further right), not the first match |
+| idb taps fail with "dtuhidd connection invalidated" (Xcode 27 has DeviceHub instead of Simulator.app) | Open `DeviceHub.app`, `pkill -f idb_companion`, `idb kill`, `idb connect <udid>` |
+
 Watch every render before uploading: a ripple off its control, a caption over the action, a cut inside an animation or an untranslated string means a scene to record again, not a file to ship.
 
 ## Documents
