@@ -29,6 +29,7 @@ Precedence: cross-project ADRs → project ADRs → expo-playbook → project `A
 - Comments: none by default. The only comment allowed is a JSDoc docstring in English directly above a **function, component, hook or class**, and only when the code cannot say it (a non-obvious constraint, a complex business rule). Never on types, interfaces, fields, constants, object members or barrel exports, and never inside a body (no inline or trailing `//`): move what matters into the docstring of the function that applies it. Exceptions: tool pragmas (`@jest-environment`, `@ts-expect-error` with its reason) and generated-file banners. Never cite Speckit artifacts.
 - Markdown: never hard-wrap prose — one line per paragraph, list item or blockquote.
 - Do not commit, push, tag, build for stores or deploy unless asked — hand over the commands.
+- Commit messages: Conventional Commits, subject ≤ 72 characters, body at most one short line, no attribution trailers or planning IDs; an Expo SDK upgrade is `chore(deps): upgrade to Expo SDK NN` (chapter 17).
 - Do not bump a dependency as a side effect; `npx expo install` for Expo packages.
 
 ## Definition of Done
