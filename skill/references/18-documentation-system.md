@@ -4,7 +4,7 @@ chapter: 18
 tags: [docs, agents-md, claude-md, adr, frontmatter, changelog, workspace]
 applies_to: ["AGENTS.md", "CLAUDE.md", "docs/**", "README.md", ".claude/rules/**"]
 related: [00-principles.md, 16-environments-builds-releases.md, 19-agent-workflow.md]
-last_updated: 2026-10-28
+last_updated: 2026-12-10
 ---
 
 # Documentation system
@@ -21,7 +21,7 @@ Generic standards live in **this playbook**. Each repository documents only what
 | `docs/adr/` + index | This project's architectural decisions |
 | `docs/` reasoning | Why the rules hold: `architecture.md`, `domain-model.md`, `notifications.md`, `history.md` (what each feature decided and left out), API references for external services, environments/CI |
 | `docs/features/<f>.md` | Optional per-feature reference for feature-based apps |
-| `CHANGELOG.md`, `docs/release-notes.md` | Chapter 16 |
+| `CHANGELOG.md`, `docs/release-notes.md`, `docs/store-listing.md` | Chapter 16; the release notes and the store listing are required for any app that ships to a store |
 | `README.md` | Human overview: what it is, setup, scripts, badges |
 | `.env.example` | Every env var with a comment |
 

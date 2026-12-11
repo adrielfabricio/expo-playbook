@@ -37,7 +37,7 @@ The always-on rules a project imports (`@~/.claude/skills/expo-playbook/rules/al
 | Handle and report errors, configure Sentry, show toasts vs dialogs | [13-errors-and-observability](references/13-errors-and-observability.md) |
 | Write tests, coverage floors, test traps | [14-testing](references/14-testing.md) |
 | npm scripts, Prettier, ESLint, tsconfig, knip, dependencies | [15-tooling-and-config](references/15-tooling-and-config.md) |
-| `app.config.ts`, env vars, EAS profiles, local builds, versioning, CHANGELOG, release notes | [16-environments-builds-releases](references/16-environments-builds-releases.md) |
+| `app.config.ts`, env vars, EAS profiles, local builds, versioning, CHANGELOG, release notes, store listing | [16-environments-builds-releases](references/16-environments-builds-releases.md) |
 | Commits, branches, PRs, multi-repo changes | [17-git-and-collaboration](references/17-git-and-collaboration.md) |
 | What `AGENTS.md` / `CLAUDE.md` / `docs/` hold; ADRs; workspace planning files | [18-documentation-system](references/18-documentation-system.md) |
 | Definition of Done, Speckit, which skills/plugins to install where | [19-agent-workflow](references/19-agent-workflow.md) |
@@ -87,7 +87,7 @@ Then: docs in sync, dead-code sweep, `[Unreleased]` changelog line when a user w
 
 ## Templates
 
-[`templates/`](templates/): `CLAUDE.template.md`, `AGENTS.layered.md`, `AGENTS.feature-based.md`, `tsconfig.json`, `eslint.config.js`, `eslint.arch.config.js`, `.prettierrc`, `.prettierignore`, `.editorconfig`, `package.scripts.json`, `app.config.ts`, `eas.json`, `feature-index.ts`, `adr.md`, `CHANGELOG.md`, `release-notes.md`.
+[`templates/`](templates/): `CLAUDE.template.md`, `AGENTS.layered.md`, `AGENTS.feature-based.md`, `tsconfig.json`, `eslint.config.js`, `eslint.arch.config.js`, `.prettierrc`, `.prettierignore`, `.editorconfig`, `package.scripts.json`, `app.config.ts`, `eas.json`, `feature-index.ts`, `adr.md`, `CHANGELOG.md`, `release-notes.md`, `store-listing.md`.
 
 ## Maintaining the playbook
 

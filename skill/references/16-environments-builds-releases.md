@@ -2,9 +2,9 @@
 title: "Environments, builds and releases"
 chapter: 16
 tags: [eas, environments, app-config, env-vars, secrets, builds, versioning, changelog, release-notes, stores]
-applies_to: ["app.config.ts", "eas.json", ".env.example", "CHANGELOG.md", "docs/release-notes.md", "package.json"]
+applies_to: ["app.config.ts", "eas.json", ".env.example", "CHANGELOG.md", "docs/release-notes.md", "docs/store-listing.md", "package.json"]
 related: [13-errors-and-observability.md, 15-tooling-and-config.md, 17-git-and-collaboration.md, 18-documentation-system.md]
-last_updated: 2026-12-08
+last_updated: 2026-12-10
 ---
 
 # Environments, builds and releases
@@ -63,7 +63,7 @@ npm run upload:ios            # eas submit --path … → App Store Connect / Te
 npm run upload:android        # eas submit --path … → Play internal track, draft
 ```
 
-`build/` is gitignored and overwritten every run. Both paths need `eas login`. When the local `.env` points at dev, wrap production `eas` commands so the production EAS environment is authoritative (e.g. a `scripts/eas-prod.mjs` behind `npm run eas:prod -- <args>`). A native module change needs a new build, never an OTA update.
+`eas build --local` cannot `--auto-submit` (the CLI refuses it); chain the build and the upload script instead (`npm run build:local:ios && npm run upload:ios`). A hosted build can (`eas build --profile production --platform all --auto-submit`), at the cost of build quota. `build/` is gitignored and overwritten every run. Both paths need `eas login`. When the local `.env` points at dev, wrap production `eas` commands so the production EAS environment is authoritative (e.g. a `scripts/eas-prod.mjs` behind `npm run eas:prod -- <args>`). A native module change needs a new build, never an OTA update.
 
 ## Versioning and release
 
@@ -76,6 +76,17 @@ npm run upload:android        # eas submit --path … → Play internal track, d
   - The App Store has no "What's New" for an app's first version: 1.0.0's notes go to Google Play only.
 - **Cutting a version is one commit**, `chore(release): X.Y.Z`, that renames `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD`, opens a fresh `[Unreleased]`, updates compare links, bumps `version` (and any README badge), and adds the release notes. A release branch is deleted after the merge, so build from the commit that lands on `main` and tag that commit `vX.Y.Z` after the upload, then push the tag: a tag made on the branch is orphaned by a squash merge. A problem found before the upload is fixed on `main` and rebuilt under the same version. A tag is never moved; once a version has shipped, a change to the code is a new patch version.
 - Store review prompts (`expo-store-review`) are asked only after a positive moment, through one service with explicit rules (minimum opens, days, spacing, yearly cap) — never on launch or from a screen directly.
+
+## Store listing
+
+Every app that ships to a store keeps **`docs/store-listing.md`** ([template](../templates/store-listing.md)): the text pasted into App Store Connect and the Play Console, versioned with the code that it describes. It holds, per locale the app ships:
+
+- **App Store:** name (30), subtitle (30), keywords (100, comma-separated, no spaces, no word repeated from name or subtitle), promotional text (170), in-app purchase name and description; **Google Play:** title (30) and short description (80); the **full description** (4,000, one text for both stores). Each field carries its count against the store's limit (`n/limit`).
+- The **brand and ASO rules** the texts follow (third-party trademarks used only nominatively, what each store indexes, which fields need a new version to change: name, subtitle and keywords do; promotional text does not).
+- The answers to the **store forms** with the reason for each: App Store age rating and App Privacy, Google Play Data safety and content rating, and the target audience.
+- The **review notes** block for App Review Information (4,000) and the Play access instructions: what is new, demo accounts, how to reach each gated feature, permissions and why, external services, in-app purchases.
+
+It changes **in the same change** as the code whenever what a user can do or see, a permission, the data collected or a third-party service changes (the always-on keep-docs-in-sync rule), so the stores never describe an app that no longer exists. Store copy describes only what the app does. Images, videos and generated upload files (screenshots, a Play listing CSV) are derived from it and may stay out of git; regenerate them when the text changes. Before an upload, compare the version's entries in `CHANGELOG.md` with the release notes and the listing.
 
 ## Legal pages
 

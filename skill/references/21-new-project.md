@@ -4,7 +4,7 @@ chapter: 21
 tags: [bootstrap, new-project, checklist, templates]
 applies_to: ["**"]
 related: [01-architecture-overview.md, 15-tooling-and-config.md, 16-environments-builds-releases.md, 18-documentation-system.md, 19-agent-workflow.md]
-last_updated: 2026-10-28
+last_updated: 2026-12-10
 ---
 
 # Bootstrapping a new Expo app
@@ -48,7 +48,7 @@ A checklist that takes an empty folder to an app that already follows the playbo
 - [ ] Stack skills only (Firebase / Supabase / Drizzle) at project scope; Expo skills come from the user-level plugin ([19](19-agent-workflow.md#skills-and-plugins-inventory)).
 - [ ] Speckit (`specify init`) at the right level, git extension disabled; constitution pointing to the playbook + `AGENTS.md`.
 - [ ] `docs/adr/` with the index; ADR-001 records the architecture choice and the data source.
-- [ ] `CHANGELOG.md` and `docs/release-notes.md` from the templates.
+- [ ] `CHANGELOG.md`, `docs/release-notes.md` and `docs/store-listing.md` from the templates.
 
 ## 5. First green run
 
