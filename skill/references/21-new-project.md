@@ -49,6 +49,7 @@ A checklist that takes an empty folder to an app that already follows the playbo
 - [ ] Speckit (`specify init`) at the right level, git extension disabled; constitution pointing to the playbook + `AGENTS.md`.
 - [ ] `docs/adr/` with the index; ADR-001 records the architecture choice and the data source.
 - [ ] `CHANGELOG.md`, `docs/release-notes.md` and `docs/store-listing.md` from the templates.
+- [ ] Before the first store submission: the preview video and the Play promo, edited as [chapter 23](23-store-preview-video.md) describes (never a raw screen recording).
 
 ## 5. First green run
 

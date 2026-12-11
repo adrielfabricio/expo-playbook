@@ -43,6 +43,7 @@ The always-on rules a project imports (`@~/.claude/skills/expo-playbook/rules/al
 | Definition of Done, Speckit, which skills/plugins to install where | [19-agent-workflow](references/19-agent-workflow.md) |
 | A library or platform trap (Firebase, Supabase, FlashList, gestures, `@expo/ui`, notifications, dates, EAS, IAP) | [20-gotchas](references/20-gotchas.md) |
 | Security: secrets, secure storage, R8/obfuscation, deep links, app integrity, RASP, pinning, release hygiene | [22-security](references/22-security.md) |
+| The store preview video and the Play promo: storyboard, scripted recording, Remotion edit, specs | [23-store-preview-video](references/23-store-preview-video.md) |
 | Start a new app from zero | [21-new-project](references/21-new-project.md) + [`templates/`](templates/) |
 | Check whether an app conforms to the playbook | Run the `expo-audit` skill (`/expo-audit`) — read-only scan + report |
 

@@ -3,7 +3,7 @@ title: "Environments, builds and releases"
 chapter: 16
 tags: [eas, environments, app-config, env-vars, secrets, builds, versioning, changelog, release-notes, stores]
 applies_to: ["app.config.ts", "eas.json", ".env.example", "CHANGELOG.md", "docs/release-notes.md", "docs/store-listing.md", "package.json"]
-related: [13-errors-and-observability.md, 15-tooling-and-config.md, 17-git-and-collaboration.md, 18-documentation-system.md]
+related: [13-errors-and-observability.md, 15-tooling-and-config.md, 17-git-and-collaboration.md, 18-documentation-system.md, 23-store-preview-video.md]
 last_updated: 2026-12-10
 ---
 
@@ -86,7 +86,7 @@ Every app that ships to a store keeps **`docs/store-listing.md`** ([template](..
 - The answers to the **store forms** with the reason for each: App Store age rating and App Privacy, Google Play Data safety and content rating, and the target audience.
 - The **review notes** block for App Review Information (4,000) and the Play access instructions: what is new, demo accounts, how to reach each gated feature, permissions and why, external services, in-app purchases.
 
-It changes **in the same change** as the code whenever what a user can do or see, a permission, the data collected or a third-party service changes (the always-on keep-docs-in-sync rule), so the stores never describe an app that no longer exists. Store copy describes only what the app does. Images, videos and generated upload files (screenshots, a Play listing CSV) are derived from it and may stay out of git; regenerate them when the text changes. Before an upload, compare the version's entries in `CHANGELOG.md` with the release notes and the listing.
+It changes **in the same change** as the code whenever what a user can do or see, a permission, the data collected or a third-party service changes (the always-on keep-docs-in-sync rule), so the stores never describe an app that no longer exists. Store copy describes only what the app does. Images, videos and generated upload files (screenshots, a Play listing CSV) are derived from it and may stay out of git; regenerate them when the text changes. Before an upload, compare the version's entries in `CHANGELOG.md` with the release notes and the listing. The preview video follows [chapter 23](23-store-preview-video.md): an edited video with scripted scenes, camera, touch ripples and captions, never a raw screen recording.
 
 ## Legal pages
 
