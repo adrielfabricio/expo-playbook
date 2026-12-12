@@ -1,10 +1,10 @@
 ---
 title: "Git and collaboration"
 chapter: 17
-tags: [git, commits, branches, pull-requests, conventional-commits, multi-repo]
+tags: [git, commits, branches, releases, pull-requests, conventional-commits, multi-repo]
 applies_to: ["**"]
 related: [00-principles.md, 16-environments-builds-releases.md, 19-agent-workflow.md]
-last_updated: 2026-12-09
+last_updated: 2026-12-12
 ---
 
 # Git and collaboration
@@ -18,7 +18,40 @@ last_updated: 2026-12-09
 
 ## Branches
 
-`feature/*`, `fix/*`, `chore/*`. `main` is production-ready. A `develop` integration branch is optional per project.
+`feature/*`, `fix/*`, `chore/*`, `docs/*` for work, `release/vX.Y.Z` for a version. Names are kebab-case after the slash (`feature/deck-sharing`). `main` is production-ready; there is no `develop` branch, the release branch plays that role for one version.
+
+### Where a new branch starts
+
+Start from the branch you are on when nothing on it is missing from `main`, or when the new work depends on it or ships in the same release. Do not go back to `main` first just to branch. Otherwise start from `main`, so the new branch does not carry unrelated work into another release.
+
+```bash
+git fetch origin
+git log --oneline origin/main..HEAD        # empty → nothing here that main lacks
+git switch -c feature/yyy                  # from the current branch
+git switch -c feature/yyy origin/main      # when the current branch carries other work
+```
+
+A branch made from another one carries its commits: merge both into the same release, or rebase the new one onto `main` before it goes into a different release.
+
+### Release branches
+
+A version ships through one `release/vX.Y.Z` branch and one pull request into `main`:
+
+1. Create `release/vX.Y.Z` from an up-to-date `main`.
+2. Merge every branch that goes into the version into it with a merge commit (`git merge --no-ff feature/xxx`), so the release keeps each change's history. Resolve conflicts there, not on `main`.
+3. Add the `chore(release): X.Y.Z` commit on the release branch (version bump, `CHANGELOG.md`, release notes, chapter 16).
+4. Open the pull request `release/vX.Y.Z` → `main` and **squash** it, with `chore(release): X.Y.Z` as the subject: `main` gets one commit per version.
+5. Build from that commit on `main` and tag it `vX.Y.Z` after the upload (chapter 16).
+6. Delete the release branch and every branch merged into it, locally and on the remote. A squash merge leaves them looking unmerged, so `git branch -d` refuses: check each one is in the release pull request, then force it.
+
+```bash
+git switch main && git pull
+git branch -D release/vX.Y.Z feature/xxx fix/zzz
+git push origin --delete release/vX.Y.Z feature/xxx fix/zzz
+git fetch --prune
+```
+
+A branch that was not merged into the release stays, and is rebased onto the new `main` before it goes into the next one.
 
 ## Commits
 
@@ -37,7 +70,8 @@ Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `perf` (and `style` f
 **Shape of the message:**
 
 - Subject in the imperative, lowercase after the colon, no final period, ≤ 72 characters.
-- Body is **at most one short line**. What changed in detail lives in `CHANGELOG.md` and the docs the commit carries, not in the message. No multi-paragraph bodies, no bullet lists.
+- **Short and direct.** The subject alone is the default. Add a body only when the reason is not obvious from the subject, and then **one short line**. What changed in detail lives in `CHANGELOG.md` and the docs the commit carries, not in the message. No multi-paragraph bodies, no bullet lists.
+- The scope is optional and short (`feat(decks): …`, `fix(auth): …`); leave it out rather than invent one.
 - No attribution trailers (`Co-Authored-By`, session ids) unless the project's own rule asks for them.
 - No planning references: no task or story IDs, no `specs/…` paths. They dangle for anyone who clones the repository.
 
@@ -63,6 +97,6 @@ React Native 0.88 and React Native Firebase 27; expo-symbols added for the Andro
 
 ## Pull requests
 
-- Roughly **≤ 400 lines changed** (excluding generated files). Past that, reviewers skim.
+- Roughly **≤ 400 lines changed** (excluding generated files). Past that, reviewers skim. A release pull request is the exception: it lists the branches it merges, and each of them was the size to review.
 - Description: what changed, why, how to test; list the docs touched.
 - Checks pass before review, not during.

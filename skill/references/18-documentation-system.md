@@ -4,7 +4,7 @@ chapter: 18
 tags: [docs, agents-md, claude-md, adr, frontmatter, changelog, workspace]
 applies_to: ["AGENTS.md", "CLAUDE.md", "docs/**", "README.md", ".claude/rules/**"]
 related: [00-principles.md, 16-environments-builds-releases.md, 19-agent-workflow.md]
-last_updated: 2026-12-10
+last_updated: 2026-12-12
 ---
 
 # Documentation system
@@ -26,6 +26,20 @@ Generic standards live in **this playbook**. Each repository documents only what
 | `.env.example` | Every env var with a comment |
 
 What leaves the repository after adopting the playbook: generic `docs/standards/*` (file structure, components, styling mechanics, TypeScript, utils, localization mechanics, performance, testing process), generic `engineering-guidelines.md` sections, and copies of generic rules. What stays: anything that names this app's domain, tokens' **values**, ADRs, and declared deviations.
+
+### Wiring the playbook into `CLAUDE.md`
+
+Every project that uses the playbook says so in its `CLAUDE.md`, so each session loads the rules without being told. When an agent works in a project that uses the playbook and that file does not reference it, the agent adds the reference in the same change and lists it in the wrap-up. When there is no `CLAUDE.md`, the agent creates one from [`templates/CLAUDE.template.md`](../templates/CLAUDE.template.md).
+
+- **Repository** (the app): a `## Standards (expo-playbook)` section with the import line `@~/.claude/skills/expo-playbook/rules/all.md` and one line saying to load the `expo-playbook` skill before planning or writing code. Its `AGENTS.md` § Standards says the same, for agents other than Claude.
+- **Workspace** (a folder that holds several repositories): a `## Standards (expo-playbook)` section that does not import the rules, and says:
+  - where the playbook lives (`~/.claude/skills/expo-playbook`, skill `expo-playbook`) and which repository imports `rules/all.md`;
+  - that the project's ADRs win over the playbook, and where its deviations are listed (`<app>/AGENTS.md` § Deviations);
+  - when to load the skill: before planning, writing or reviewing app code, once per session, reading only the chapters its lookup table names;
+  - which chapters bind the repositories that are not the app: 16 for releases and store texts, 17 for git, and 18 for docs; the code chapters bind only the app;
+  - that a convention which should hold for every app goes into the playbook itself (chapter 19 § Improving the playbook), not into a copy in the workspace.
+
+The reference is never a copy: a project does not paste chapters or rules into its own files.
 
 ### `AGENTS.md` skeleton
 

@@ -4,7 +4,7 @@
 
 ## Before you write code
 
-1. Read the project's `AGENTS.md`: stack, domain rules, and its **Deviations** section (the only places it is allowed to differ from the playbook).
+1. Check that the project's `CLAUDE.md` references the playbook, and add it when it does not (chapter 18). Read the project's `AGENTS.md`: stack, domain rules, and its **Deviations** section (the only places it is allowed to differ from the playbook).
 2. Load the **`expo-playbook` skill** and read the chapter for the area you touch (its `SKILL.md` has the lookup table). Do this before planning, not after.
 3. Before creating a component, whether in a plan or in code, look for an existing one that does the job. Look in `shared/ui/` and the features' `components/` in a feature-based app, and in the whole flat `components/` folder in a layered one, not only its barrel. Extend it when the change is small and generic (a variant, a prop, multiple selection). Create a new one when the change would bring business rules into it. Details: ch. 07 § Reuse before you create.
 4. Ask the human when a requirement is ambiguous or a rule conflicts with the task.
@@ -29,7 +29,8 @@ Precedence: cross-project ADRs → project ADRs → expo-playbook → project `A
 - Comments: none by default. The only comment allowed is a JSDoc docstring in English directly above a **function, component, hook or class**, and only when the code cannot say it (a non-obvious constraint, a complex business rule). Never on types, interfaces, fields, constants, object members or barrel exports, and never inside a body (no inline or trailing `//`): move what matters into the docstring of the function that applies it. Exceptions: tool pragmas (`@jest-environment`, `@ts-expect-error` with its reason) and generated-file banners. Never cite Speckit artifacts.
 - Markdown: never hard-wrap prose — one line per paragraph, list item or blockquote.
 - Do not commit, push, tag, build for stores or deploy unless asked — hand over the commands.
-- Commit messages: Conventional Commits, subject ≤ 72 characters, body at most one short line, no attribution trailers or planning IDs; an Expo SDK upgrade is `chore(deps): upgrade to Expo SDK NN` (chapter 17).
+- Branches: start from the current branch when nothing on it is missing from `main`, else from `main`; a version ships through `release/vX.Y.Z`, squashed into `main`, and its merged branches are deleted (chapter 17).
+- Commit messages: Conventional Commits, short and direct (subject ≤ 72 characters, usually no body, at most one short line), no attribution trailers or planning IDs; an Expo SDK upgrade is `chore(deps): upgrade to Expo SDK NN` (chapter 17).
 - Do not bump a dependency as a side effect; `npx expo install` for Expo packages.
 
 ## Definition of Done
@@ -43,6 +44,6 @@ npm run test:unit
 npm run check:unused    # knip; validate each hit
 ```
 
-Then keep the docs in sync, run the dead-code sweep, add an `[Unreleased]` line to `CHANGELOG.md` for anything a user or contributor would notice, and end with a short wrap-up: what changed, docs touched, what was removed vs kept, what is untested on a device, and the commit commands.
+Then keep the docs in sync, run the dead-code sweep, add an `[Unreleased]` line to `CHANGELOG.md` for anything a user or contributor would notice, improve the playbook when the change taught something every app should do (chapter 19, with its own commit), and end with a short wrap-up: what changed, docs touched, what was removed vs kept, what is untested on a device, and the commit commands.
 
 Reply to the human in the language `AGENTS.md` declares; code, commits and committed docs stay in English.

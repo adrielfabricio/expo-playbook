@@ -8,7 +8,7 @@ Entry point for Claude Code on **<App Name>**. The operational guide shared with
 
 @~/.claude/skills/expo-playbook/rules/all.md
 
-The full chapters are in the `expo-playbook` skill — load it before planning or writing code.
+The full chapters are in the `expo-playbook` skill — load it before planning or writing code. A convention that should hold for every app goes into the playbook itself, with its own commit, not into this repository.
 
 ## Project rules
 
@@ -35,7 +35,7 @@ npm run test:unit
 npm run check:unused
 ```
 
-Then sync the docs and run the dead-code sweep (playbook rules). Do not commit, push, build for the stores or deploy — hand the commands to the human.
+Then sync the docs and run the dead-code sweep (playbook rules). Do not commit, push, build for the stores or deploy — hand the commands to the human, one block per repository (the playbook's included when it changed).
 
 ## Conversation language
 

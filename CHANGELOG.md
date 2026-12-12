@@ -6,6 +6,11 @@ All notable changes to the expo-playbook. Format based on [Keep a Changelog](htt
 
 ### Added
 
+- Branching and releases (chapter 17, `rules/core.md`): a new branch starts from the current one when nothing on it is missing from `main`, else from `main`; a version ships through `release/vX.Y.Z`, with its branches merged in with merge commits, squashed into `main` and then deleted with every branch it merged. Chapter 16 points the release commit to that flow.
+- Wiring the playbook into `CLAUDE.md` (chapter 18, `SKILL.md`, `rules/core.md`): an agent adds the playbook section to a project's `CLAUDE.md` when it is missing; a workspace of several repositories gets a section that says where the playbook lives and which chapters bind each repository.
+- Improving the playbook from an app (chapter 19, `SKILL.md`, `rules/core.md`, `CLAUDE.template.md`): a generic lesson found while working in an app is written into the playbook in the same session, generically, and handed over as its own commit.
+
+- Commit messages are short and direct (chapter 17): the subject alone by default, an optional short scope, a one-line body only when the reason is not obvious.
 - Release notes and changelog shape (chapter 16, `templates/release-notes.md`, `templates/CHANGELOG.md`): `## X.Y.Z — YYYY-MM-DD` per version (`— not yet released` before the cut), `### <Language> (<locale>)` per locale with the source locale first, one opening line and plain bullets, no App Store notes for a first version; changelog groups without blank lines and link references from `commits/main` before the first tag.
 - `expo-playbook` skill: 23 chapters (`skill/references/00`–`22`), always-on rules (`skill/rules/`) and templates for `CLAUDE.md`, `AGENTS.md` and the canonical config files.
 - `expo-audit` skill (`/expo-audit`): a conformance scan (`skill-audit/scripts/audit.mjs`, markdown / `--json` / `--ci` / `--write`) plus judgment checks, writing an actionable report to the app's `docs/audits/`.

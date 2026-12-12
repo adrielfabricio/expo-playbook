@@ -4,14 +4,14 @@ chapter: 19
 tags: [agents, definition-of-done, speckit, skills, plugins, workflow]
 applies_to: ["**"]
 related: [00-principles.md, 15-tooling-and-config.md, 17-git-and-collaboration.md, 18-documentation-system.md]
-last_updated: 2026-10-28
+last_updated: 2026-12-12
 ---
 
 # Agent workflow
 
 ## Before writing code
 
-1. Read the project's `AGENTS.md` (stack, domain rules, deviations). In a multi-repo workspace, read the workspace map first, then the repository's guide, and work **from inside that repository**.
+1. Check that the project's `CLAUDE.md` references the playbook; add the reference when it does not (chapter 18 § Wiring the playbook into `CLAUDE.md`). Read the project's `AGENTS.md` (stack, domain rules, deviations). In a multi-repo workspace, read the workspace map first, then the repository's guide, and work **from inside that repository**.
 2. Load this playbook and read the chapters for the area you will touch (SKILL.md § Lookup).
 3. If a stack-specific skill applies (Expo Router, `@expo/ui`, Firebase, Supabase, Drizzle, EAS), load it by name before planning against that library — and read the versioned Expo docs for the SDK in use.
 4. Ask the human when a requirement is ambiguous or a rule seems to conflict with the task.
@@ -34,9 +34,24 @@ Then:
 - **Docs in sync** — would `AGENTS.md`, the project's docs or the playbook mislead the next agent? Fix the canonical document in the same change ([`rules/keep-docs-in-sync.md`](../rules/keep-docs-in-sync.md)).
 - **Dead-code sweep** — change-local first, then repo-wide ([`rules/dead-code-sweep.md`](../rules/dead-code-sweep.md)).
 - **CHANGELOG** — a change a user or contributor would notice adds a line under `[Unreleased]`.
-- **Wrap-up note** — what changed, docs touched, what was removed vs intentionally kept, anything untested on a device, and the exact commit commands for the human (one block per repository).
+- **Playbook feedback** — did the change teach something every app should do? Then improve the playbook in the same session (§ Improving the playbook).
+- **Wrap-up note** — what changed, docs touched, what was removed vs intentionally kept, anything untested on a device, and the exact commit commands for the human (one block per repository, the playbook included when it changed).
 
 A failing check is reported with its output, never hidden. A step that was skipped (offline knip, no device for notifications) is said explicitly.
+
+## Improving the playbook
+
+The playbook improves from the apps that use it. When an implementation or a fix in an app shows something that should hold for every app, the agent edits the playbook in the same session, without waiting to be asked. Examples are a library or platform trap, a convention that worked better, a broken template or config, a check the audit could make, or a rule that misled the agent.
+
+- **What qualifies:** something true for any Expo app that follows the playbook. Something that names the app's domain, its data or its decisions stays in the app (`AGENTS.md`, an ADR, `docs/`). A deliberate difference from the playbook in one app is a deviation in its `AGENTS.md`, not a playbook change.
+- **Where:** in the playbook clone that `~/.claude/skills/expo-playbook` links to. Put a trap in chapter 20, a convention in its chapter and in `rules/` when it is always-on, and a mechanical check in `skill-audit/scripts/audit.mjs`. Write it generically: no app names, paths or domain terms.
+- **How:** update the chapter's `last_updated`, keep `rules/` and `SKILL.md` consistent with the chapters, add a line under `[Unreleased]` in the playbook's `CHANGELOG.md`, and run `node scripts/check-links.mjs` in the playbook repository.
+- **Commit:** the playbook change is its own commit in the playbook repository, separate from the app's, in the shape of chapter 17, usually `docs: <what the playbook now says>` (`feat`/`fix` for the skills' scripts). The agent hands the human the commands in their own block, as for any other repository:
+
+```bash
+cd "$(dirname "$(realpath ~/.claude/skills/expo-playbook)")"
+git add -A && git commit -m "docs: <what the playbook now says>"
+```
 
 ## Conformance audit
 

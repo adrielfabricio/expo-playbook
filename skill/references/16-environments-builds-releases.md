@@ -4,7 +4,7 @@ chapter: 16
 tags: [eas, environments, app-config, env-vars, secrets, builds, versioning, changelog, release-notes, stores]
 applies_to: ["app.config.ts", "eas.json", ".env.example", "CHANGELOG.md", "docs/release-notes.md", "docs/store-listing.md", "package.json"]
 related: [13-errors-and-observability.md, 15-tooling-and-config.md, 17-git-and-collaboration.md, 18-documentation-system.md, 23-store-preview-video.md]
-last_updated: 2026-12-10
+last_updated: 2026-12-12
 ---
 
 # Environments, builds and releases
@@ -74,7 +74,7 @@ npm run upload:android        # eas submit --path … → Play internal track, d
   - `### <Language> (<locale>)` per locale (`### Português (pt-BR)`), the source locale first; a script that sends the notes to a store (EAS Metadata, a store check) takes the locale from the parentheses.
   - One opening line ("In this update:", or the first-release line), then plain bullets about what a person can do; a fix reads "Fixed: …". No code blocks, no internal names.
   - The App Store has no "What's New" for an app's first version: 1.0.0's notes go to Google Play only.
-- **Cutting a version is one commit**, `chore(release): X.Y.Z`, that renames `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD`, opens a fresh `[Unreleased]`, updates compare links, bumps `version` (and any README badge), and adds the release notes. A release branch is deleted after the merge, so build from the commit that lands on `main` and tag that commit `vX.Y.Z` after the upload, then push the tag: a tag made on the branch is orphaned by a squash merge. A problem found before the upload is fixed on `main` and rebuilt under the same version. A tag is never moved; once a version has shipped, a change to the code is a new patch version.
+- **Cutting a version is one commit**, `chore(release): X.Y.Z`, that renames `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD`, opens a fresh `[Unreleased]`, updates compare links, bumps `version` (and any README badge), and adds the release notes. It is made on the `release/vX.Y.Z` branch, which is squashed into `main` and then deleted with the branches it merged (chapter 17 § Release branches), so build from the commit that lands on `main` and tag that commit `vX.Y.Z` after the upload, then push the tag: a tag made on the branch is orphaned by the squash merge. A problem found before the upload is fixed on `main` and rebuilt under the same version. A tag is never moved; once a version has shipped, a change to the code is a new patch version.
 - Store review prompts (`expo-store-review`) are asked only after a positive moment, through one service with explicit rules (minimum opens, days, spacing, yearly cap) — never on launch or from a screen directly.
 
 ## Store listing

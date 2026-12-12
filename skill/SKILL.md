@@ -9,10 +9,11 @@ Opinionated standards for Expo apps. It replaces the per-project copies of `docs
 
 ## How to use it
 
-1. Read the project's `AGENTS.md` first — its stack, domain rules and **Deviations** section are the only places it may differ from this playbook.
+1. Check that the project's `CLAUDE.md` references the playbook, and add the reference when it does not ([18 § Wiring](references/18-documentation-system.md#wiring-the-playbook-into-claudemd)). Read the project's `AGENTS.md` first — its stack, domain rules and **Deviations** section are the only places it may differ from this playbook.
 2. Find your task in the lookup table below and read **only** the chapters it names. Chapters are self-contained and link to each other.
 3. Precedence: cross-project ADRs → project ADRs → **this playbook** → project `AGENTS.md` → project `docs/` → code. An undeclared difference from the playbook is drift: fix the code.
 4. When a chapter does not answer the question, or two rules collide, ask the human — then record the answer here (playbook) or in the project (`AGENTS.md` deviation / ADR).
+5. When work in an app shows something every app should do, improve the playbook in the same session and hand over its commit ([19 § Improving the playbook](references/19-agent-workflow.md#improving-the-playbook)).
 
 The always-on rules a project imports (`@~/.claude/skills/expo-playbook/rules/all.md`) are in [`rules/`](rules/): [core](rules/core.md), [file-layout](rules/file-layout.md), [naming-in-english](rules/naming-in-english.md), [keep-docs-in-sync](rules/keep-docs-in-sync.md), [dead-code-sweep](rules/dead-code-sweep.md), [speckit-policy](rules/speckit-policy.md).
 
@@ -38,9 +39,9 @@ The always-on rules a project imports (`@~/.claude/skills/expo-playbook/rules/al
 | Write tests, coverage floors, test traps | [14-testing](references/14-testing.md) |
 | npm scripts, Prettier, ESLint, tsconfig, knip, dependencies | [15-tooling-and-config](references/15-tooling-and-config.md) |
 | `app.config.ts`, env vars, EAS profiles, local builds, versioning, CHANGELOG, release notes, store listing | [16-environments-builds-releases](references/16-environments-builds-releases.md) |
-| Commits, branches, PRs, multi-repo changes | [17-git-and-collaboration](references/17-git-and-collaboration.md) |
-| What `AGENTS.md` / `CLAUDE.md` / `docs/` hold; ADRs; workspace planning files | [18-documentation-system](references/18-documentation-system.md) |
-| Definition of Done, Speckit, which skills/plugins to install where | [19-agent-workflow](references/19-agent-workflow.md) |
+| Commits, where a branch starts, release branches, PRs, multi-repo changes | [17-git-and-collaboration](references/17-git-and-collaboration.md) |
+| What `AGENTS.md` / `CLAUDE.md` / `docs/` hold; wiring the playbook into `CLAUDE.md`; ADRs; workspace planning files | [18-documentation-system](references/18-documentation-system.md) |
+| Definition of Done, improving the playbook from an app, Speckit, which skills/plugins to install where | [19-agent-workflow](references/19-agent-workflow.md) |
 | A library or platform trap (Firebase, Supabase, FlashList, gestures, `@expo/ui`, notifications, dates, EAS, IAP) | [20-gotchas](references/20-gotchas.md) |
 | Security: secrets, secure storage, R8/obfuscation, deep links, app integrity, RASP, pinning, release hygiene | [22-security](references/22-security.md) |
 | The store preview video and the Play promo: storyboard, scripted recording, Remotion edit, specs | [23-store-preview-video](references/23-store-preview-video.md) |
@@ -84,7 +85,7 @@ npm run test:unit
 npm run check:unused                          # validate every hit
 ```
 
-Then: docs in sync, dead-code sweep, `[Unreleased]` changelog line when a user would notice, and a wrap-up with the commit commands for the human. Details: [19-agent-workflow](references/19-agent-workflow.md).
+Then: docs in sync, dead-code sweep, `[Unreleased]` changelog line when a user would notice, playbook feedback, and a wrap-up with the commit commands for the human. Details: [19-agent-workflow](references/19-agent-workflow.md).
 
 ## Templates
 
@@ -92,4 +93,4 @@ Then: docs in sync, dead-code sweep, `[Unreleased]` changelog line when a user w
 
 ## Maintaining the playbook
 
-A generic convention changes **here**, never in a project copy. Edit the chapter, update `last_updated`, keep `rules/` consistent with the chapters, run `node scripts/check-links.mjs` in the playbook repository, and add a line to its `CHANGELOG.md`. A project that cannot follow a rule declares a deviation in its own `AGENTS.md`.
+A generic convention changes **here**, never in a project copy, including when an agent finds it while working in an app ([19 § Improving the playbook](references/19-agent-workflow.md#improving-the-playbook)). Edit the chapter, update `last_updated`, keep `rules/` consistent with the chapters, run `node scripts/check-links.mjs` in the playbook repository, and add a line to its `CHANGELOG.md`. A project that cannot follow a rule declares a deviation in its own `AGENTS.md`.

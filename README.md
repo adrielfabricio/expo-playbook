@@ -50,7 +50,7 @@ This links `~/.claude/skills/expo-playbook` and `~/.claude/skills/expo-audit` to
    @~/.claude/skills/expo-playbook/rules/all.md
    ```
 
-   The first session asks to approve the external import — approve it. Apps that do not import the line are unaffected: nothing is installed in `~/.claude/rules/`.
+   The first session asks to approve the external import — approve it. Apps that do not import the line are unaffected: nothing is installed in `~/.claude/rules/`. When an agent loads the skill in a project that lacks the section, it adds it (a workspace of several repositories gets a section without the import; chapter 18).
 2. Fill `AGENTS.md` from `skill/templates/AGENTS.layered.md` or `AGENTS.feature-based.md`, including § Doc map, § Deviations from the playbook and § Conversation language (the language the agent uses with you; the repository itself stays in English).
 3. Optionally install the Expo skills once at user level instead of per project (chapter 19).
 4. Starting from zero? Follow `skill/references/21-new-project.md`.
@@ -73,6 +73,10 @@ node ~/.claude/skills/expo-audit/scripts/audit.mjs . --write    # also writes do
 node ~/.claude/skills/expo-audit/scripts/audit.mjs . --json
 node ~/.claude/skills/expo-audit/scripts/audit.mjs . --ci       # exit 1 on any ❌
 ```
+
+## It improves from the apps
+
+When work in an app shows something every app should do (a trap, a better convention, a broken template), the agent edits the playbook in the same session and hands over a separate commit for this repository (chapter 19 § Improving the playbook).
 
 ## Customize
 
