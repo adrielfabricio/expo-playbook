@@ -6,6 +6,7 @@ All notable changes to the expo-playbook. Format based on [Keep a Changelog](htt
 
 ### Added
 
+- Local iOS builds need fastlane on the machine (chapter 20): `eas build --local` fails with `spawn fastlane ENOENT` without it.
 - One branch per delivery (chapter 17): changes that ship together or were made in sequence share one branch, one commit per change; a separate branch only for work that may ship apart or be reviewed on its own.
 - Chapter 24, performance: measure before and after with a development-only frame meter (UI frames from Reanimated `useFrameCallback`, JS frames from `requestAnimationFrame`, a corner badge and a `[perf]` Metro line behind `EXPO_PUBLIC_PERF_MONITOR=1`); continuous animations run only while their screen is focused and the app is active; FlashList grid cells keep one height (one-line names, state borders on an overlay).
 - Branching and releases (chapter 17, `rules/core.md`): a new branch starts from the current one when nothing on it is missing from `main`, else from `main`; a version ships through `release/vX.Y.Z`, with its branches merged in with merge commits, squashed into `main` and then deleted with every branch it merged. Chapter 16 points the release commit to that flow.

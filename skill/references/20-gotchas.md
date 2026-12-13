@@ -128,6 +128,7 @@ React Native Firebase (`@react-native-firebase/app`, `auth`, `firestore`; use it
 | --- | --- |
 | `SENTRY_AUTH_TOKEN` as an EAS `sensitive` variable | `secret` (never reaches local builds; the source-map upload then fails the build) |
 | `SENTRY_DISABLE_AUTO_UPLOAD=true` on device-only dev builds | Rely on `SENTRY_ALLOW_FAILURE` (read by nothing in `@sentry/react-native` 7.11) |
+| Local iOS builds | Install fastlane (`brew install fastlane`) and CocoaPods on the machine before `eas build --local --platform ios`; check the log's `App version` and `Git commit` before uploading | Expect `eas build --local` to bring its own tools: it fails with `spawn fastlane ENOENT` (the cloud images ship fastlane, the local machine does not) |
 | Production `eas` commands through a wrapper that loads the production EAS environment | Plain `eas … --profile production` with a dev `.env`; `eas env:exec` (drops `APP_ENV`, pipes stdio) |
 | `owner`/`projectId` written in `app.config.ts` | Read them from `.env` (EAS CLI does not) |
 | RevenueCat: App User ID = auth uid; production keys `appl_`/`goog_`; gate through one hook; unknown entitlement keeps current state | `test_` keys in production (fatal); map a failure to "not premium" (locks paying users out); call the SDK from screens; store premium in the database |
