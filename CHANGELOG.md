@@ -6,6 +6,7 @@ All notable changes to the expo-playbook. Format based on [Keep a Changelog](htt
 
 ### Added
 
+- Chapter 24, performance: measure before and after with a development-only frame meter (UI frames from Reanimated `useFrameCallback`, JS frames from `requestAnimationFrame`, a corner badge and a `[perf]` Metro line behind `EXPO_PUBLIC_PERF_MONITOR=1`); continuous animations run only while their screen is focused and the app is active; FlashList grid cells keep one height (one-line names, state borders on an overlay).
 - Branching and releases (chapter 17, `rules/core.md`): a new branch starts from the current one when nothing on it is missing from `main`, else from `main`; a version ships through `release/vX.Y.Z`, with its branches merged in with merge commits, squashed into `main` and then deleted with every branch it merged. Chapter 16 points the release commit to that flow.
 - Wiring the playbook into `CLAUDE.md` (chapter 18, `SKILL.md`, `rules/core.md`): an agent adds the playbook section to a project's `CLAUDE.md` when it is missing; a workspace of several repositories gets a section that says where the playbook lives and which chapters bind each repository.
 - Improving the playbook from an app (chapter 19, `SKILL.md`, `rules/core.md`, `CLAUDE.template.md`): a generic lesson found while working in an app is written into the playbook in the same session, generically, and handed over as its own commit.
