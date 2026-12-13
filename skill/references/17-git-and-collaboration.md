@@ -22,6 +22,8 @@ last_updated: 2026-12-12
 
 ### Where a new branch starts
 
+**One branch per delivery, not per change.** Work that ships together, or that was done in sequence in one session, goes on **one** branch with one commit per change; do not open a branch for each fix or feature inside it. A separate branch is for work that may ship in a different release or be reviewed on its own.
+
 Start from the branch you are on when nothing on it is missing from `main`, or when the new work depends on it or ships in the same release. Do not go back to `main` first just to branch. Otherwise start from `main`, so the new branch does not carry unrelated work into another release.
 
 ```bash
