@@ -6,6 +6,7 @@ All notable changes to the expo-playbook. Format based on [Keep a Changelog](htt
 
 ### Added
 
+- Text contrast (chapter 08): a color used as text reaches 4.5:1 on the canvas and the card surface, 3:1 for icons and fills; an accent that fails as text gets its own text tone, which the text primitive reads, with a unit test of the ratio for every palette.
 - Local iOS builds need fastlane on the machine (chapter 20): `eas build --local` fails with `spawn fastlane ENOENT` without it.
 - One branch per delivery (chapter 17): changes that ship together or were made in sequence share one branch, one commit per change; a separate branch only for work that may ship apart or be reviewed on its own.
 - Chapter 24, performance: measure before and after with a development-only frame meter (UI frames from Reanimated `useFrameCallback`, JS frames from `requestAnimationFrame`, a corner badge and a `[perf]` Metro line behind `EXPO_PUBLIC_PERF_MONITOR=1`); continuous animations run only while their screen is focused and the app is active; FlashList grid cells keep one height (one-line names, state borders on an overlay).

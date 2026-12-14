@@ -4,7 +4,7 @@ chapter: 08
 tags: [styling, theme, tokens, spacing, colors, typography, safe-area, dark-mode, shadows]
 applies_to: ["src/core/theme/**", "src/global/theme/**", "src/**/styles.ts", "src/**/*.tsx"]
 related: [07-components-and-design-system.md, 09-navigation-expo-router.md, 15-tooling-and-config.md]
-last_updated: 2026-10-28
+last_updated: 2026-12-14
 ---
 
 # Styling, tokens and theme
@@ -59,6 +59,7 @@ export const typography = { display, title, heading, body, bodyStrong, bodySmall
 ```
 
 - An app with a brand accent beyond `brand` adds `accent` / `accentSubtle`. Domain status colors (e.g. health states) are a mapping onto `success/warning/danger` in the app's theme, not new hexes.
+- **A color used as text reaches 4.5:1 on every background text sits on** (the canvas and the card surface); icons, fills and borders need 3:1. Saturated accents — orange, yellow, a mid green — usually pass as a fill and fail as text, so such a color gets a text tone (`accentText`, `brandText`, `warningText`…): a darker shade of the same hue, or its `Pressed` tone when that one passes. The text primitive's color prop reads the text tone (`<Typography color="accent">`), fills and icons keep the base, and a theme with user-selectable palettes carries the text tone in each palette. A unit test computes the WCAG ratio of every text tone against `background` and `surface`, so a new palette cannot ship unreadable.
 - Decorative use of `brand` must not be confused with a state: `success` asserts a status.
 - Rules that need no token stay out of the theme (a one-off `flex: 1` is fine).
 
