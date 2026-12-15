@@ -7,7 +7,8 @@
 1. Check that the project's `CLAUDE.md` references the playbook, and add it when it does not (chapter 18). Read the project's `AGENTS.md`: stack, domain rules, and its **Deviations** section (the only places it is allowed to differ from the playbook).
 2. Load the **`expo-playbook` skill** and read the chapter for the area you touch (its `SKILL.md` has the lookup table). Do this before planning, not after.
 3. Before creating a component, whether in a plan or in code, look for an existing one that does the job. Look in `shared/ui/` and the features' `components/` in a feature-based app, and in the whole flat `components/` folder in a layered one, not only its barrel. Extend it when the change is small and generic (a variant, a prop, multiple selection). Create a new one when the change would bring business rules into it. Details: ch. 07 § Reuse before you create.
-4. Ask the human when a requirement is ambiguous or a rule conflicts with the task.
+4. Compose screens from shared components that own their layout: a pattern written inline a second time becomes a `shared/ui` component and the first caller is migrated with it; spacing and alignment of a row's parts live in the component, never in the caller; sections are spaced once, by the screen's container. Compare the finished screen with a neighbouring one before calling it done. Details: ch. 07 § Compose screens from shared pieces.
+5. Ask the human when a requirement is ambiguous or a rule conflicts with the task.
 
 Precedence: cross-project ADRs → project ADRs → expo-playbook → project `AGENTS.md` → project `docs/` → code. An undeclared difference from the playbook is drift: fix the code, not the rule.
 

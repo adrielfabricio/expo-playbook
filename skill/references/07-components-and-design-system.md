@@ -4,7 +4,7 @@ chapter: 07
 tags: [components, design-system, typography, icons, dialogs, sheets, lists, accessibility, jsx]
 applies_to: ["src/components/**", "src/shared/ui/**", "src/features/**/components/**", "src/features/**/screens/**", "src/app/**"]
 related: [04-naming-and-files.md, 05-file-layout.md, 08-styling-and-theme.md, 09-navigation-expo-router.md, 12-i18n.md]
-last_updated: 2026-11-24
+last_updated: 2026-12-15
 ---
 
 # Components and the design-system vocabulary
@@ -86,6 +86,16 @@ Then decide:
 - **The adaptation brings business rules, so create a new component.** Signs: domain branching (`if (isSymptom)`), props that make sense for only one caller, or the component starting to know about entities. A component that serves two domains through flags is harder to change than two specific components. The new one may still compose the existing one inside.
 
 A plan names the component it reuses or extends, and for each new component it says why nothing existing fits. The Constitution Check carries a row for it.
+
+### Compose screens from shared pieces
+
+A screen is a **composition** of components that already carry their own layout; it never re-draws a pattern by hand. Spacing, alignment and the order of a row's parts belong to the component, so every screen that shows the pattern shows it identically.
+
+- **A pattern drawn twice is a component.** A titled group with an optional "see all" action, a tappable card with an icon, two lines, a status and a chevron, a labelled switch row: the second time one is written inline, it moves to `shared/ui` as a component with props for what differs, and the first caller is migrated in the same change. Waiting for a third copy is how a family of near-identical rows ends up with a different gap in each.
+- **Layout lives in the component, not in its callers.** A row owns the gap between its parts and how a trailing slot is aligned; a caller passes content (`trailing={<StatusBadge … />}`) and never a `style` that nudges a part into place. A primitive that sets `alignSelf` for one context (a badge top-aligned inside a card) must not leak it into another: the composing component wraps the slot so it centres whatever it receives.
+- **Sections are spaced by their parent, once.** The screen's container sets one gap between sections and every section is a direct child of it. Wrapping two sections in a group to "keep them together" gives that pair a different gap from the rest; group only parts that are really one block (a list and its "add" button).
+- **Check it on the screen, not in the diff.** Before declaring a screen done, open it next to a neighbouring screen that shows the same kind of row or section and compare: gaps between sections, alignment of every part of a row (icon, text, status, chevron on one centre line), title weights and colours, empty and error states. A difference that is not deliberate is drift in the new code.
+- **Test the contract of a shared component once**: what it renders, what it announces, how it places a slot. Callers then only test that they pass the right content.
 
 ### Props
 
