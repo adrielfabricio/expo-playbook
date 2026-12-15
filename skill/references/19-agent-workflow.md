@@ -35,7 +35,7 @@ Then:
 - **Dead-code sweep** — change-local first, then repo-wide ([`rules/dead-code-sweep.md`](../rules/dead-code-sweep.md)).
 - **CHANGELOG** — a change a user or contributor would notice adds a line under `[Unreleased]`.
 - **Playbook feedback** — did the change teach something every app should do? Then improve the playbook in the same session (§ Improving the playbook).
-- **Wrap-up note** — what changed, docs touched, what was removed vs intentionally kept, anything untested on a device, and the exact commit commands for the human (one block per repository, the playbook included when it changed).
+- **Wrap-up note** — what changed, docs touched, what was removed vs intentionally kept, anything untested on a device, and the exact commit commands for the human (one block per repository, the playbook included when it changed), written after rereading chapter 17 § Branches and § What one commit holds: one commit per change, the release commit apart.
 
 A failing check is reported with its output, never hidden. A step that was skipped (offline knip, no device for notifications) is said explicitly.
 

@@ -14,6 +14,7 @@
 - Never run `git checkout -b`, `create-new-feature.sh` or similar to "fix" a prerequisite.
 - Git hooks/extensions in `.specify/extensions.yml` stay `enabled: false` (or removed).
 - Nothing is committed unless the human explicitly asks.
+- A spec is **one commit** on its `feature/*` branch (code, tests, CI and docs together), plus the `chore(release)` commit on the release branch when it closes a version (chapter 17 § What one commit holds). `/speckit-tasks` does not plan a split by kind; the wrap-up task says "commit commands per chapter 17".
 
 ## Order
 

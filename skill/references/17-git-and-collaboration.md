@@ -4,7 +4,7 @@ chapter: 17
 tags: [git, commits, branches, releases, pull-requests, conventional-commits, multi-repo]
 applies_to: ["**"]
 related: [00-principles.md, 16-environments-builds-releases.md, 19-agent-workflow.md]
-last_updated: 2026-12-12
+last_updated: 2026-12-15
 ---
 
 # Git and collaboration
@@ -22,7 +22,7 @@ last_updated: 2026-12-12
 
 ### Where a new branch starts
 
-**One branch per delivery, not per change.** Work that ships together, or that was done in sequence in one session, goes on **one** branch with one commit per change; do not open a branch for each fix or feature inside it. A separate branch is for work that may ship in a different release or be reviewed on its own.
+**One branch per delivery, not per change.** Work that ships together, or that was done in sequence in one session, goes on **one** branch with one commit per change (§ What one commit holds); do not open a branch for each fix or feature inside it. A separate branch is for work that may ship in a different release or be reviewed on its own.
 
 Start from the branch you are on when nothing on it is missing from `main`, or when the new work depends on it or ships in the same release. Do not go back to `main` first just to branch. Otherwise start from `main`, so the new branch does not carry unrelated work into another release.
 
@@ -93,7 +93,16 @@ chore(deps): upgrade to Expo SDK 58
 React Native 0.88 and React Native Firebase 27; expo-symbols added for the Android tab icons.
 ```
 
-- A commit carries the code **and the docs it was written against** (`docs/`, `AGENTS.md`, `CLAUDE.md`, `.claude/rules/`).
+### What one commit holds
+
+**One change is one commit.** A change is one unit of work as it was asked and planned: a feature (one spec, one backlog item), one fix, one dependency upgrade. Its commit carries everything that unit needed: code, tests, config, CI, i18n and **the docs it was written against** (`docs/`, ADRs, `AGENTS.md`, `CLAUDE.md`, `.claude/rules/`).
+
+- **Never split a change by kind.** A feature that also fixes a bug it uncovered, adds a CI job and writes an ADR is still one `feat:` commit, not `feat` + `fix` + `ci` + `docs`. Its subject names what the user or contributor gets; a one-line body may name the rest.
+- **Docs never travel apart from their code.** A `docs:` commit is for a documentation-only change, never for the docs of a feature committed beside it.
+- **The version is not part of the change.** The version bump, `CHANGELOG.md` move to `## [X.Y.Z]` and release notes are the `chore(release): X.Y.Z` commit on the release branch (§ Release branches). A file that carries both (the new scripts and the `version` in `package.json`) is split with `git add -p`.
+- **Several commits on one branch** only when the delivery holds several changes that were asked or planned apart (two backlog items, a fix requested separately in the same session).
+- Before handing the commands, reread this section; do not reuse a commit plan written earlier (in a task list or a plan).
+
 - In a multi-repo workspace, a change touching two repositories is **two commits**, one per repository, and the side others depend on ships first (deploy the API/Worker or publish the site page before the app build that relies on it reaches the stores).
 - Attribution trailers follow the project's own rule when it has one.
 
