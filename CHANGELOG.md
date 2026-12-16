@@ -6,6 +6,7 @@ All notable changes to the expo-playbook. Format based on [Keep a Changelog](htt
 
 ### Added
 
+- Clearable form fields (chapter 11, chapter 20): a value the person can clear is `null` in react-hook-form, never `undefined`, which the library reads as unset and replaces with the default — on an edit screen the cleared value comes back and is saved unchanged.
 - What one commit holds (chapter 17, `rules/core.md`, `rules/speckit-policy.md`, chapter 19): one change is one commit — a feature or spec carries its code, tests, CI and docs in a single commit, never split by kind (`feat` + `fix` + `ci` + `docs`), docs never apart from their code, and the version bump is the separate `chore(release)` on the release branch; the commit commands are written after rereading chapter 17, not copied from an earlier plan.
 - Composition (chapter 07 and the core rule): a pattern drawn twice becomes a shared component that owns its layout (gaps, how a trailing slot aligns), sections are spaced once by the screen container, and a finished screen is compared with a neighbouring one for gaps and alignment before it is called done.
 - Text contrast (chapter 08): a color used as text reaches 4.5:1 on the canvas and the card surface, 3:1 for icons and fills; an accent that fails as text gets its own text tone, which the text primitive reads, with a unit test of the ratio for every palette.

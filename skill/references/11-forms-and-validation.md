@@ -4,7 +4,7 @@ chapter: 11
 tags: [forms, react-hook-form, zod, validation, i18n, dates, money]
 applies_to: ["src/**/schema.ts", "src/**/*-schema.ts", "src/**/use-*-form.ts", "src/**/screens/**", "src/app/**"]
 related: [06-typescript.md, 07-components-and-design-system.md, 12-i18n.md]
-last_updated: 2026-10-28
+last_updated: 2026-12-15
 ---
 
 # Forms and validation
@@ -16,6 +16,7 @@ last_updated: 2026-10-28
 ## Rules
 
 - **Always `Controller` + `render`.** Never `register()` — it relies on DOM refs, broken on RN.
+- **A field that can be cleared holds `null`, never `undefined`.** react-hook-form reads an `undefined` value as "not set" and falls back to the field's default, so on an edit screen a cleared date (or select) shows the saved value again and is submitted unchanged. Default it with `saved ?? null`, validate it with `.nullable()`, and bridge a field component that emits `undefined` in the `Controller`: `value={field.value ?? undefined}`, `onChange={(v) => field.onChange(v ?? null)}`. Test the edit screen by clearing a saved value.
 - Inputs are the canonical fields (`TextField`, `DateField`, `TimeField`, `Select`, `SwitchField`) built on `Field`, so every field has the same height, label, optional mark and error line.
 - The form's state and submit logic live in a hook (`use-<entity>-form.ts`) or the screen's orchestration hook; the screen renders.
 - **Schemas are module-level constants** (`schema.ts` in the feature, or `types/` when they are the data contract), never built inside a component with `t`. A schema that needs a hook cannot be used at the API boundary or in a backup import.

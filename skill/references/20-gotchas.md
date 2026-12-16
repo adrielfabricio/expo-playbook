@@ -4,7 +4,7 @@ chapter: 20
 tags: [gotchas, react-native, expo-router, firebase, supabase, tanstack, flashlist, gestures, reanimated, expo-ui, notifications, dates, eas, sentry, iap]
 applies_to: ["src/**", "app.config.ts", "eas.json"]
 related: [07-components-and-design-system.md, 09-navigation-expo-router.md, 10-state-and-data.md, 16-environments-builds-releases.md]
-last_updated: 2026-12-12
+last_updated: 2026-12-15
 ---
 
 # Library and platform gotchas
@@ -84,6 +84,7 @@ React Native Firebase (`@react-native-firebase/app`, `auth`, `firestore`; use it
 | Optimistic updates | Rollback in `onError` | `setQueryData` without rollback |
 | Zustand + TS | `create<T>()((set) => …)` | `create<T>((set) => …)` |
 | react-hook-form | `Controller` + `render` | `register()` |
+| react-hook-form, clearable field | `null` for a cleared value, bridged in the `Controller` (chapter 11) | `undefined` — the field falls back to its default, so a cleared value comes back |
 | FlashList v2 | Omit size estimation props; separators via `ItemSeparatorComponent` | `estimatedItemSize`; `gap` on content |
 | FlashList v2 grids | Keep every cell of a row the same height after its first layout (one-line names, fixed slots, state borders on an absolute overlay) — chapter 24 | Text that wraps, or a border width that changes with state, in a `numColumns` cell: rows keep stale heights and cells overlap |
 | Infinite animations | Run them only while the screen is focused and the app active (`cancelAnimation` on blur) — chapter 24 | An ambient animation on every mounted screen of tabs and stacks |
