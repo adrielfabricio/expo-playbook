@@ -4,7 +4,7 @@ chapter: 11
 tags: [forms, react-hook-form, zod, validation, i18n, dates, money]
 applies_to: ["src/**/schema.ts", "src/**/*-schema.ts", "src/**/use-*-form.ts", "src/**/screens/**", "src/app/**"]
 related: [06-typescript.md, 07-components-and-design-system.md, 12-i18n.md]
-last_updated: 2026-12-15
+last_updated: 2026-12-16
 ---
 
 # Forms and validation
@@ -16,7 +16,7 @@ last_updated: 2026-12-15
 ## Rules
 
 - **Always `Controller` + `render`.** Never `register()` — it relies on DOM refs, broken on RN.
-- **A field that can be cleared holds `null`, never `undefined`.** react-hook-form reads an `undefined` value as "not set" and falls back to the field's default, so on an edit screen a cleared date (or select) shows the saved value again and is submitted unchanged. Default it with `saved ?? null`, validate it with `.nullable()`, and bridge a field component that emits `undefined` in the `Controller`: `value={field.value ?? undefined}`, `onChange={(v) => field.onChange(v ?? null)}`. Test the edit screen by clearing a saved value.
+- **A field that can be cleared holds `null`, never `undefined`.** react-hook-form renders an `undefined` value as the default the field had when it mounted, so a cleared date (or select) shows the saved or suggested value again while the form submits `undefined` — which a mapper that omits `undefined` keys turns into "keep the old value". The clear action of the design-system field emits `null` itself, so no screen has to bridge it; the schema of a clearable field is `.nullable()` (`.nullable().optional()` when the draft type is shared with code that omits it). Test each clearable field by clearing a saved value and asserting both the screen and the submitted `null`.
 - Inputs are the canonical fields (`TextField`, `DateField`, `TimeField`, `Select`, `SwitchField`) built on `Field`, so every field has the same height, label, optional mark and error line.
 - The form's state and submit logic live in a hook (`use-<entity>-form.ts`) or the screen's orchestration hook; the screen renders.
 - **Schemas are module-level constants** (`schema.ts` in the feature, or `types/` when they are the data contract), never built inside a component with `t`. A schema that needs a hook cannot be used at the API boundary or in a backup import.
