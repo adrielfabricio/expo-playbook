@@ -4,7 +4,7 @@ chapter: 14
 tags: [testing, jest, jest-expo, vitest, testing-library, coverage, tanstack-query, firestore-rules]
 applies_to: ["src/**/__tests__/**", "tests/**", "jest.config.js", "jest.setup.js", "vitest.config.ts"]
 related: [10-state-and-data.md, 15-tooling-and-config.md, 19-agent-workflow.md]
-last_updated: 2026-10-28
+last_updated: 2026-12-19
 ---
 
 # Testing
@@ -50,4 +50,5 @@ Enforce with `coverageThreshold` per folder where CI runs coverage.
 - **Date-dependent logic freezes time** (`jest.useFakeTimers().setSystemTime(...)`). A test that passes today and fails at a month boundary trains people to ignore red builds.
 - **Security rules are tested in both directions**: denials prove they are tight, an owner happy path proves they are not too tight. Run rule suites with `maxWorkers: 1` (one emulator, cleared between tests). Derive paths from the app's `paths.*` helpers.
 - **Characterization tests** document existing behavior, quirks included. Editing one to make it pass is a behavior change, not maintenance.
+- **Gesture Handler 3 needs two lines of Jest setup.** On import it installs its UI-runtime bindings through Worklets' `getUIRuntimeHolder`, which has no runtime under Jest and throws from a microtask, so the suite that fails is whichever one first imports a barrel that reaches a gesture, not the one that uses it. Add `react-native-gesture-handler/jestSetup.js` to `setupFiles` (it mocks the native module) and, in the after-env setup, `jest.mock("react-native-worklets", () => ({ ...jest.requireActual("react-native-worklets"), getUIRuntimeHolder: () => ({}) }))`. Neither line alone is enough. Gestures themselves are checked on a device.
 - **Watch wall-clock time**, not only green output. A slow suite stops being run.

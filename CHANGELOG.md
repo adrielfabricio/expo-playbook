@@ -6,6 +6,7 @@ All notable changes to the expo-playbook. Format based on [Keep a Changelog](htt
 
 ### Added
 
+- Gesture Handler 3 under Jest (chapter 14): its import calls Worklets' `getUIRuntimeHolder`, which throws without a runtime, so add the library's `jestSetup.js` to `setupFiles` and stub `getUIRuntimeHolder`; both are needed.
 - Clearable form fields (chapter 11, chapter 20): a value the person can clear is `null` in react-hook-form, never `undefined`, which the library renders as the field's mount-time default while submitting `undefined`. The design-system field clears to `null` itself, so screens need no bridge.
 - What one commit holds (chapter 17, `rules/core.md`, `rules/speckit-policy.md`, chapter 19): one change is one commit — a feature or spec carries its code, tests, CI and docs in a single commit, never split by kind (`feat` + `fix` + `ci` + `docs`), docs never apart from their code, and the version bump is the separate `chore(release)` on the release branch; the commit commands are written after rereading chapter 17, not copied from an earlier plan.
 - Composition (chapter 07 and the core rule): a pattern drawn twice becomes a shared component that owns its layout (gaps, how a trailing slot aligns), sections are spaced once by the screen container, and a finished screen is compared with a neighbouring one for gaps and alignment before it is called done.
