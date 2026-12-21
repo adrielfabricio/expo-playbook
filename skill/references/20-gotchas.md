@@ -4,7 +4,7 @@ chapter: 20
 tags: [gotchas, react-native, expo-router, firebase, supabase, tanstack, flashlist, gestures, reanimated, expo-ui, notifications, dates, eas, sentry, iap]
 applies_to: ["src/**", "app.config.ts", "eas.json"]
 related: [07-components-and-design-system.md, 09-navigation-expo-router.md, 10-state-and-data.md, 16-environments-builds-releases.md]
-last_updated: 2026-12-16
+last_updated: 2026-12-20
 ---
 
 # Library and platform gotchas
@@ -87,6 +87,7 @@ React Native Firebase (`@react-native-firebase/app`, `auth`, `firestore`; use it
 | react-hook-form, clearable field | The field component clears to `null`; the schema is `.nullable()` (chapter 11) | `undefined` — the field shows its mount-time default again and submits `undefined`, which an omit-undefined mapper saves as "unchanged" |
 | FlashList v2 | Omit size estimation props; separators via `ItemSeparatorComponent` | `estimatedItemSize`; `gap` on content |
 | FlashList v2 grids | Keep every cell of a row the same height after its first layout (one-line names, fixed slots, state borders on an absolute overlay) — chapter 24 | Text that wraps, or a border width that changes with state, in a `numColumns` cell: rows keep stale heights and cells overlap |
+| FlashList v2 with a header that grows | `maintainVisibleContentPosition={{ disabled: true }}` when `ListHeaderComponent` changes height after the first layout (a month grid, a notice that appears) and the list should open at its top | The default, which is on in v2: the list keeps the first visible row in place, so a taller header pushes the content up and the screen opens scrolled, with no scroll event fired |
 | Infinite animations | Run them only while the screen is focused and the app active (`cancelAnimation` on blur) — chapter 24 | An ambient animation on every mounted screen of tabs and stacks |
 | Drizzle + FTS5 | Re-append the virtual-table statement after regenerating migrations; test asserts it | Trust `drizzle-kit generate` (it cannot express virtual tables) |
 

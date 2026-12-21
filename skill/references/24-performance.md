@@ -4,7 +4,7 @@ chapter: 24
 tags: [performance, fps, reanimated, flashlist, animation, profiling, background]
 applies_to: ["src/**"]
 related: [07-components-and-design-system.md, 08-styling-and-theme.md, 14-testing.md, 20-gotchas.md]
-last_updated: 2026-12-12
+last_updated: 2026-12-21
 ---
 
 # Performance: measuring frames and keeping screens smooth
@@ -40,6 +40,8 @@ How to read the numbers:
 - **Count the animated nodes of a decoration.** Each `useAnimatedStyle` is evaluated on every frame its dependencies change; fifty decorative cells with three styles each are 150 style updates per frame per mounted screen. Prefer one canvas (Skia) or few nodes for ambient effects, and respect `useReducedMotion` by drawing them still.
 - **Static backgrounds are drawn once.** A full-screen SVG pattern is fine if nothing re-renders it; never animate it or put it inside a component that re-renders on scroll.
 - **Lists keep one cell height per row.** FlashList v2 grids normalise a row to its tallest cell; a cell whose height changes after it was measured (text wrapping, a border that changes width with state, a conditional line) is laid out with stale heights and overlaps its neighbours. Keep names on one line (`numberOfLines={1}`), give conditional lines a fixed slot, and draw state borders on an absolutely positioned overlay so the border width never changes the content box.
+- **A drag that follows the finger runs on the UI thread.** A gesture built with `runOnJS: true` sends every update through the JS thread, so the render the drag itself triggers (a new month, a new page) freezes it mid-gesture. Write the callbacks as worklets that `set` shared values, and report the outcome with `scheduleOnRN`.
+- **A grid that changes every cell at once keeps its cells cheap.** A month, a week or a board redraws all its cells on each change: key them by position so they update instead of remounting, compare their fields in `memo`, leave the per-cell animated press (`Touchable`) for a plain `Pressable` with a pressed style, and wrap the change in `startTransition` so the render is sliced instead of blocking the thread.
 - Memoised rows, stable `renderItem` and `keyExtractor`, no inline style objects (chapter 07); `expo-image` with a `recyclingKey` for list pictures.
 
 ## Recording a result

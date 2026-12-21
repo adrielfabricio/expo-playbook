@@ -6,6 +6,8 @@ All notable changes to the expo-playbook. Format based on [Keep a Changelog](htt
 
 ### Added
 
+- Two performance rules (chapter 24): a drag that follows the finger runs its gesture callbacks as worklets, and a grid that redraws every cell at once keys cells by position, memoises by field, uses a plain `Pressable` and changes inside `startTransition`.
+- FlashList v2 with a growing header (chapter 20): `maintainVisibleContentPosition` is on by default, so a `ListHeaderComponent` that grows after the first layout opens the list scrolled, without a scroll event; disable it where the list must start at its top.
 - Gesture Handler 3 under Jest (chapter 14): its import calls Worklets' `getUIRuntimeHolder`, which throws without a runtime, so add the library's `jestSetup.js` to `setupFiles` and stub `getUIRuntimeHolder`; both are needed.
 - Clearable form fields (chapter 11, chapter 20): a value the person can clear is `null` in react-hook-form, never `undefined`, which the library renders as the field's mount-time default while submitting `undefined`. The design-system field clears to `null` itself, so screens need no bridge.
 - What one commit holds (chapter 17, `rules/core.md`, `rules/speckit-policy.md`, chapter 19): one change is one commit — a feature or spec carries its code, tests, CI and docs in a single commit, never split by kind (`feat` + `fix` + `ci` + `docs`), docs never apart from their code, and the version bump is the separate `chore(release)` on the release branch; the commit commands are written after rereading chapter 17, not copied from an earlier plan.
