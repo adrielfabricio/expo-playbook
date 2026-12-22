@@ -121,6 +121,9 @@ Default: a library when the widget only shows content or opens the app; native w
 | Sort a list the app and the widget both draw with the same tie-break (status, time, kind, then id) in JS, Swift and Kotlin, pinned by shared fixture files every side's tests read | Rely on `order by time` alone: the server returns ties in no fixed order, and two different reads (the app's and the widget's) show them in two orders |
 | Test taps on the iOS Simulator with `idb ui tap`: intents run as on a device | Read the screen right after a tap as the result: the simulator keeps the tapped widget dimmed with its old content (Apple's own widgets too) until the page is shown again; read the timeline archive or swipe away and back |
 | A progress ring in a Glance widget: draw the arc on a `Bitmap` with `Canvas` and pass it as `ImageProvider(bitmap)`, with the number as Glance `Text` on top | Look for an arc or a determinate circular indicator in Glance (`CircularProgressIndicator` is indeterminate only), or bake the number into the bitmap (it stops following the font size) |
+| Use the system font in Android widgets, and record it where the app promises one typeface | Bundle a font for them: the launcher ignores it, through Glance `Text` and through a RemoteViews layout's `android:fontFamily` alike |
+| `SizeMode.Exact` in Glance when the number of rows depends on the height | `SizeMode.Responsive` for that: `LocalSize` answers one of the declared sizes, so the height never grows |
+| Make the tap's check consume its state (the armed row) under a lock, before the request | Check and clear in two steps: two quick taps run two actions and write twice |
 | Verify silent pushes (`content-available` only) and Lock Screen widgets on a device | Expect `simctl push` to deliver a data-only push (iOS 27 refuses one with no visible content) or `simctl io screenshot` to show Lock Screen widgets |
 
 ## Local notifications (`expo-notifications`)
