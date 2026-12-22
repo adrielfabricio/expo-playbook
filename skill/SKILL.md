@@ -46,6 +46,7 @@ The always-on rules a project imports (`@~/.claude/skills/expo-playbook/rules/al
 | Security: secrets, secure storage, R8/obfuscation, deep links, app integrity, RASP, pinning, release hygiene | [22-security](references/22-security.md) |
 | The store preview video and the Play promo: storyboard, scripted recording, Remotion edit, specs | [23-store-preview-video](references/23-store-preview-video.md) |
 | Measure frame rate, find what drops frames, keep animations and lists smooth | [24-performance](references/24-performance.md) |
+| Add a home-screen or lock-screen widget: which library or native code, and its traps | [20 § Home-screen widgets](references/20-gotchas.md#home-screen-widgets-widgetkit-glance) |
 | Start a new app from zero | [21-new-project](references/21-new-project.md) + [`templates/`](templates/) |
 | Check whether an app conforms to the playbook | Run the `expo-audit` skill (`/expo-audit`) — read-only scan + report |
 

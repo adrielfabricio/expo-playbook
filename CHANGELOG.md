@@ -6,6 +6,7 @@ All notable changes to the expo-playbook. Format based on [Keep a Changelog](htt
 
 ### Added
 
+- Home-screen widgets (chapter 20): choose the renderer by what a tap must do (`expo-widgets`, Voltra, `react-native-android-widget` or native SwiftUI and Glance), with the limit that rules each one out; no `invalidatableContent()` on a `Button(intent:)` label, which sends the tap to `widgetURL`; one tie-break for a list the app and the widget both sort, pinned by shared fixtures; on the iOS Simulator intents run under `idb ui tap` but the tapped widget is not redrawn until its page is shown again, and data-only pushes and Lock Screen widgets need a device; a Glance progress ring is a `Canvas` bitmap with the number as text on top.
 - Two performance rules (chapter 24): a drag that follows the finger runs its gesture callbacks as worklets, and a grid that redraws every cell at once keys cells by position, memoises by field, uses a plain `Pressable` and changes inside `startTransition`.
 - FlashList v2 with a growing header (chapter 20): `maintainVisibleContentPosition` is on by default, so a `ListHeaderComponent` that grows after the first layout opens the list scrolled, without a scroll event; disable it where the list must start at its top.
 - Gesture Handler 3 under Jest (chapter 14): its import calls Worklets' `getUIRuntimeHolder`, which throws without a runtime, so add the library's `jestSetup.js` to `setupFiles` and stub `getUIRuntimeHolder`; both are needed.

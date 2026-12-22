@@ -1,10 +1,10 @@
 ---
 title: "Library and platform gotchas"
 chapter: 20
-tags: [gotchas, react-native, expo-router, firebase, supabase, tanstack, flashlist, gestures, reanimated, expo-ui, notifications, dates, eas, sentry, iap]
+tags: [gotchas, widgets, react-native, expo-router, firebase, supabase, tanstack, flashlist, gestures, reanimated, expo-ui, notifications, dates, eas, sentry, iap]
 applies_to: ["src/**", "app.config.ts", "eas.json"]
 related: [07-components-and-design-system.md, 09-navigation-expo-router.md, 10-state-and-data.md, 16-environments-builds-releases.md]
-last_updated: 2026-12-20
+last_updated: 2026-12-22
 ---
 
 # Library and platform gotchas
@@ -101,6 +101,27 @@ React Native Firebase (`@react-native-firebase/app`, `auth`, `firestore`; use it
 | Bottom sheet (native `BottomSheet`) | Explicit `snapPoints`; wrap content in `RNHostView` (presented in its own view controller) | Omit snap points (measures RN children wrongly); omit `RNHostView` (no `Pressable` fires) |
 | Android native sheet | Two states only (half/full); short content uses `enableDynamicSizing` with a capped scroll | Expect percentage snap points on Android |
 | `MenuView` | Trigger is not a touchable; pass the parent's measured width for full-width triggers | Wrap the trigger in a Pressable |
+
+## Home-screen widgets (WidgetKit, Glance)
+
+A widget is drawn by the system outside React Native, so the first decision is who renders it. Decide by what a tap must do and where the data comes from, and compare every row before writing native code (checked on 2026-12-22; read each library's current docs again, they move fast).
+
+| Option | Fits | Limit that rules it out |
+| --- | --- | --- |
+| `expo-widgets` (SDK 58) | Display and tap-to-open on iOS, with content the app pushes | A button's `onPress` only returns new props, with no asynchronous work, so it cannot call a server; Android is partial |
+| Voltra (`@use-voltra/*` 2.9) | JSX on both platforms, Live Activities, content fetched on a schedule from an endpoint with a token the app hands over | On Android every button opens the app; on iOS a tap wakes the app and reaches a JS listener with a few seconds to run |
+| `react-native-android-widget` 0.26 | Android widgets in JSX whose taps run a JS task in the background, network included | Android only; the widget is an image of the rendered views, so it can be scaled when the launcher reports a wrong size; every tap needs the JS runtime |
+| Native: SwiftUI through `@bacons/apple-targets`, Jetpack Glance in a local Expo module | A tap that writes to the server without opening the app on both platforms, reads with the app's own session, per-widget configuration | Two implementations of the same rules: pin them with shared fixtures, and every change needs a new build |
+
+Default: a library when the widget only shows content or opens the app; native when a tap must write to the server on both platforms. Record the choice and the rejected options in the app's docs.
+
+| Do | Do not |
+| --- | --- |
+| A row that marks something is `Button(intent:)` with `.buttonStyle(.plain)` and `.contentShape(Rectangle())` on its label | Put `.invalidatableContent()` on the button's label: the tap falls through to `widgetURL` and opens the app instead of running the intent |
+| Sort a list the app and the widget both draw with the same tie-break (status, time, kind, then id) in JS, Swift and Kotlin, pinned by shared fixture files every side's tests read | Rely on `order by time` alone: the server returns ties in no fixed order, and two different reads (the app's and the widget's) show them in two orders |
+| Test taps on the iOS Simulator with `idb ui tap`: intents run as on a device | Read the screen right after a tap as the result: the simulator keeps the tapped widget dimmed with its old content (Apple's own widgets too) until the page is shown again; read the timeline archive or swipe away and back |
+| A progress ring in a Glance widget: draw the arc on a `Bitmap` with `Canvas` and pass it as `ImageProvider(bitmap)`, with the number as Glance `Text` on top | Look for an arc or a determinate circular indicator in Glance (`CircularProgressIndicator` is indeterminate only), or bake the number into the bitmap (it stops following the font size) |
+| Verify silent pushes (`content-available` only) and Lock Screen widgets on a device | Expect `simctl push` to deliver a data-only push (iOS 27 refuses one with no visible content) or `simctl io screenshot` to show Lock Screen widgets |
 
 ## Local notifications (`expo-notifications`)
 
