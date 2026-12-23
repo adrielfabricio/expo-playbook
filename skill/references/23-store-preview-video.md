@@ -4,7 +4,7 @@ chapter: 23
 tags: [store, app-preview, promo-video, youtube, remotion, simulator, idb, release]
 applies_to: ["store/video.md", "store/youtube.md", "store/video-generator/**"]
 related: [16-environments-builds-releases.md, 12-i18n.md, 08-styling-and-theme.md]
-last_updated: 2026-12-11
+last_updated: 2026-12-23
 ---
 
 # Store preview video
@@ -41,7 +41,7 @@ Pick a poster frame with a caption on screen. A landscape-only feature (a counte
 
 ## Pipeline
 
-The reference implementation is the `store/video-generator/` of the family's apps (ShinkaDex, LopiPet): copy it and change the scenes, the captions and the brand file. `store/` stays out of git (raw recordings and renders are large); the storyboard and the upload sheet live beside it.
+The generator lives in the app's `store/video-generator/`. When another app you maintain already has one, copy it and change the scenes, the captions and the brand file; otherwise build it from the steps below. `store/` stays out of git (raw recordings and renders are large); the storyboard and the upload sheet live beside it.
 
 1. **Demo state.** A development build installed in release mode on the largest iPhone simulator (6.9″), signed into a demo account (or a seeded local state) with realistic, localized data. Status bar overridden (`xcrun simctl status_bar <udid> override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3`). Turn off anything that can interrupt: record a review request in the simulator so the rating prompt does not open, dismiss onboarding, permission prompts and the welcome screens beforehand.
 2. **Record** (`record.py <locale> [scene …]`): one function per scene. It sets the screen up through deep links, finds each control through the accessibility tree (`idb ui describe-all`, matched by label pattern, so it works in every locale), then records with `xcrun simctl io <udid> recordVideo --codec h264` while `idb` taps and types. Every tap, key and named mark is logged with its time from the first frame and its position as a fraction of the screen (`raw/<locale>/<scene>.json`). After the scene, the script restores the demo state, so scenes can be recorded again in any order.

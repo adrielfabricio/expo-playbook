@@ -58,4 +58,4 @@ Then reply to the human with a short summary (counts, the three most important i
 
 ## Using the scan in CI
 
-`node ~/.claude/skills/expo-audit/scripts/audit.mjs . --ci` exits 1 when a check fails. It needs the playbook installed on the machine, so it fits a local pre-release check; inside a repository's own CI, the ESLint rules from the playbook's templates enforce the same things.
+`node ~/.claude/skills/expo-audit/scripts/audit.mjs . --ci` exits 1 when a check fails. It needs the playbook installed on the machine, so it fits a local pre-release check; inside a repository's own CI, the ESLint configs from the playbook's templates enforce a part of it (enums, design tokens, UTC dates, import order, the backend SDK's door and, in feature-based apps, the boundaries).

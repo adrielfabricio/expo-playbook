@@ -4,7 +4,7 @@ chapter: 00
 tags: [principles, source-of-truth, docs, language, promotion]
 applies_to: ["**"]
 related: [01-architecture-overview.md, 18-documentation-system.md, 19-agent-workflow.md]
-last_updated: 2026-10-28
+last_updated: 2026-12-23
 ---
 
 # Principles and source of truth
@@ -40,7 +40,7 @@ A change that alters a contract, the folder layout, scripts, env vars, the stack
 | Code, identifiers, file names, DB tables/columns, enum values, i18n **keys** | English |
 | Commits, branches, PRs, `AGENTS.md`, `CLAUDE.md`, `docs/`, ADRs, comments, this playbook | English |
 | i18n **values** — the strings a person sees in the app | The app's locales, declared in `AGENTS.md` |
-| Text published outside the app for end users: legal pages, store release notes | The app's locales |
+| Text published outside the app for end users: legal pages, store release notes, the store listing | The app's locales |
 | Conversation with the human collaborator | The language `AGENTS.md` declares (§ Conversation language) |
 
 A non-English identifier, or a non-English sentence in a doc or commit, is a review blocker. The one exception: acronyms of national registries and documents keep their own form (e.g. Brazil's `cnh`); where an exact international term exists, use it (`vin`, `plate`). Full rule: [`rules/naming-in-english.md`](../rules/naming-in-english.md).

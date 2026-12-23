@@ -91,7 +91,7 @@ const FIXES = {
 	"code.inline-style": "Move static styles into `styles.ts`; keep inline only continuous or animated values.",
 	"code.flatlist": "Use FlashList v2 for long lists (no size-estimation props). Inside a bottom sheet, the sheet's own list is correct — drop those hits.",
 	"code.raw-icons": "Render glyphs through the `Icon` wrapper with a `GLYPHS` vocabulary; only `Icon` imports the icon family.",
-	"code.sentry-importers": "Report through `sentryUtils` in the monitoring module; only that module imports `@sentry/react-native`.",
+	"code.sentry-importers": "Report through `sentryUtils` in the monitoring module; only that module imports `@sentry/react-native`. The root layout uses `sentryUtils.init()` and `sentryUtils.wrapRoot()`.",
 	"code.console": "Report with `sentryUtils` and give the user feedback (toast / dialog / ScreenState), or delete the log.",
 	"code.spec-refs": "Rewrite the comment to state the constraint itself; move durable contracts to a committed doc or ADR.",
 	"code.layer-aliases": "Rewrite the import with the `@/` alias.",
@@ -104,7 +104,7 @@ const FIXES = {
 	"hooks.named": "Turn the hook into `use-x.ts` with `export function useX`; update the barrel and imports.",
 	"app.routes-only": "Move the file out of `src/app/` (to the feature, `shell/` or `shared/`).",
 	"barrels.no-star": "List every export explicitly.",
-	"barrels.why-public": "Add a one-line comment above each export saying which consumer needs it.",
+	"barrels.no-comments": "Delete the comments; the barrel is an explicit list of exports.",
 	"docs.hard-wrap": "Unwrap the prose: one line per paragraph, list item or blockquote. Keep headings, tables, code and frontmatter as they are.",
 };
 
@@ -287,8 +287,8 @@ if (isFeatureBased) {
 	const barrels = readdirSync(join(SRC, "features")).map((name) => join(SRC, "features", name, "index.ts")).filter(existsSync);
 	const starBarrels = barrels.filter((file) => /export \*/.test(stripComments(readFileSync(file, "utf8")))).map((file) => relative(ROOT, file));
 	record("03", "barrels.no-star", starBarrels.length ? "fail" : "pass", "Feature barrels never `export *`", starBarrels);
-	const uncommented = barrels.filter((file) => !/\/\*\*|\/\//.test(readFileSync(file, "utf8"))).map((file) => relative(ROOT, file));
-	record("03", "barrels.why-public", uncommented.length ? "warn" : "pass", `Feature barrels say why each export is public (${barrels.length} barrels)`, uncommented, uncommented.length);
+	const commented = barrels.filter((file) => /^\s*(\/\*|\/\/)/m.test(readFileSync(file, "utf8"))).map((file) => relative(ROOT, file));
+	record("03", "barrels.no-comments", commented.length ? "warn" : "pass", `Feature barrels carry no comments (${barrels.length} barrels)`, commented, commented.length);
 }
 
 /** Source text without block and line comments, so prose that mentions a construct is not read as the construct. */

@@ -4,7 +4,7 @@ chapter: 02
 tags: [architecture, layered, hooks, orchestration, repositories, hosts]
 applies_to: ["src/**"]
 related: [01-architecture-overview.md, 04-naming-and-files.md, 07-components-and-design-system.md, 09-navigation-expo-router.md, 10-state-and-data.md]
-last_updated: 2026-10-28
+last_updated: 2026-12-23
 ---
 
 # Layered architecture
@@ -44,6 +44,7 @@ src/
 - **Screens and components never import a repository, an SDK or a service.** They go through a hook. A route that imports `@/repositories/*`, `@/services/*` or a mutation runner is a defect.
 - **Inside `components/`, import siblings by direct path** (`@/components/typography`), never through `@/components` — re-entering the barrel creates Metro require cycles. Screens and hooks import the public API from `@/components`.
 - **Inside `utils/`, import siblings by direct path** for the same reason; everyone else imports `{ fooUtils } from "@/utils"`.
+- **One exception to "never upward": `runMutationUtils`** (chapter 13) reads `useDialogStore.getState()` from `utils/`, because a failed write whose UI does not wait has no component to report it. It imports the store by direct path, and the dialog store imports nothing from `utils/`, so there is no require cycle. No other util imports a store: it takes the value as a parameter.
 - Shared types consumed by utils, hooks and stores live in `global/types/{domain}.ts`, never exported from a `*.utils.ts`.
 
 ## Two levels of hooks — do not merge them
@@ -99,4 +100,4 @@ When the **same multi-value guard** (`if (!uid || !card || !id) return`) repeats
 - [ ] Orchestration hook in `hooks/use-<screen>.ts`, returning data + handlers
 - [ ] Data reads through a domain hook; writes through a repository function called from the hook
 - [ ] New UI pieces in `components/<name>/`, exported from `components/index.ts` only if a screen or hook consumes them
-- [ ] Strings in both locale files; loading / error / empty states handled
+- [ ] Strings in every locale file; loading / error / empty states handled

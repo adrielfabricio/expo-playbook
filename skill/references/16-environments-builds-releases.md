@@ -4,7 +4,7 @@ chapter: 16
 tags: [eas, environments, app-config, env-vars, secrets, builds, versioning, changelog, release-notes, stores]
 applies_to: ["app.config.ts", "eas.json", ".env.example", "CHANGELOG.md", "docs/release-notes.md", "docs/store-listing.md", "package.json"]
 related: [13-errors-and-observability.md, 15-tooling-and-config.md, 17-git-and-collaboration.md, 18-documentation-system.md, 23-store-preview-video.md]
-last_updated: 2026-12-12
+last_updated: 2026-12-23
 ---
 
 # Environments, builds and releases
@@ -68,7 +68,7 @@ npm run upload:android        # eas submit --path … → Play internal track, d
 ## Versioning and release
 
 - `version` in `app.config.ts` follows **SemVer**: a fix bumps the patch, a new capability the minor. It is the version people see; one version may carry several builds.
-- **`CHANGELOG.md`** follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), in **English**, for developers: entries under `## [Unreleased]`, groups in the order `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`; each entry says in one or two sentences what changed and its effect. Maintenance with no effect on the app (dotfiles, formatting, dev-only deps) stays out. Until a version has reached a store, changes edit that version's `Added` entries. Sub-bullets group the entries of one large change; a group's list has no blank lines inside it. Link references sit at the end: `[unreleased]` points at `compare/vX.Y.Z...HEAD`, or at `commits/main` before the first tag, and each cut version gets its own (`compare/` from the previous tag, `releases/tag/v1.0.0` for the first).
+- **`CHANGELOG.md`** follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), in **English**, for developers: entries under `## [Unreleased]`, groups in the order `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`; each entry says in one or two sentences what changed and its effect. Only user-facing features (added, changed or removed) and fixes go in, a performance problem users noticed included. UI and copy polish, refactors, tooling, CI, docs and dependency bumps stay out. Until a version has reached a store, changes edit that version's `Added` entries. Sub-bullets group the entries of one large change; a group's list has no blank lines inside it. Link references sit at the end: `[unreleased]` points at `compare/vX.Y.Z...HEAD`, or at `commits/main` before the first tag, and each cut version gets its own (`compare/` from the previous tag, `releases/tag/v1.0.0` for the first).
 - **`docs/release-notes.md`** holds the stores' "What's new" text: user-facing, in the app's locales (every locale the app ships), **≤ 500 characters per language** (Play Console's limit), counted with `wc -m`. Never write a note for a version already shipped and closed. Its shape is fixed so people and scripts read it the same way ([template](../templates/release-notes.md)):
   - `## X.Y.Z — YYYY-MM-DD` per version, newest first; a version not yet cut reads `## X.Y.Z — not yet released`.
   - `### <Language> (<locale>)` per locale (`### Português (pt-BR)`), the source locale first; a script that sends the notes to a store (EAS Metadata, a store check) takes the locale from the parentheses.

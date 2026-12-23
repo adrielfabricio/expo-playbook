@@ -4,7 +4,7 @@ chapter: 22
 tags: [security, hardening, reverse-engineering, r8, hermes, secure-store, app-integrity, app-attest, play-integrity, rasp, deep-links, supabase, firebase, sentry, owasp-masvs]
 applies_to: ["src/**", "app.config.ts", "eas.json", "plugins/**"]
 related: [09-navigation-expo-router.md, 10-state-and-data.md, 13-errors-and-observability.md, 16-environments-builds-releases.md, 20-gotchas.md]
-last_updated: 2026-11-16
+last_updated: 2026-12-23
 ---
 
 # Security and app hardening
@@ -19,11 +19,11 @@ Everything in the binary — the JS bundle, `EXPO_PUBLIC_*` values, API keys, en
 2. **Hardening the client raises the cost** of tampering, cloning and automated abuse. It is the second layer, not a substitute for the first.
 3. **Never put a secret in the app.** If a value would let someone do something the app's user could not, it belongs in an Edge Function / backend secret, not in `EXPO_PUBLIC_*`.
 
-## Tier 1 — every app, no exceptions
+## Tier 1 — every app
 
 | MASVS | Do | Do not |
 | --- | --- | --- |
-| STORAGE | Session tokens and anything sensitive in `expo-secure-store` (Keychain / Keystore). Chunk values over 2 KB (Supabase sessions pass it) | Tokens in AsyncStorage/MMKV unencrypted; a persisted TanStack cache holding health, financial or contact data |
+| STORAGE | Session tokens and anything sensitive in `expo-secure-store` (Keychain / Keystore). Chunk values over 2 KB (Supabase sessions pass it). The one exception is the Firebase JS SDK's own session (below) | Any other token in AsyncStorage/MMKV unencrypted; a persisted TanStack cache holding health, financial or contact data |
 | STORAGE | Android backup rules that **exclude** SecureStore (`expo-secure-store` plugin writes `secure_store_backup_rules`); confirm `allowBackup` and `dataExtractionRules` in the prebuilt manifest | Leave the default full backup — a restored Keystore-encrypted value is garbage and the app crashes or logs out |
 | CRYPTO | Random identifiers from `expo-crypto` (`getRandomBytes`, `randomUUID`) | `Math.random()` for anything an attacker could guess (codes, tokens, nonces) |
 | AUTH | Supabase/Firebase auth with PKCE for OAuth; `detectSessionInUrl: false` on native; Sign in with Apple token revocation on account deletion | Roll your own password storage; trust a client-side "isPremium"/"isAdmin" flag |
@@ -37,6 +37,14 @@ Everything in the binary — the JS bundle, `EXPO_PUBLIC_*` values, API keys, en
 | CODE | `npm audit --omit=dev` / Dependabot in CI; lockfile committed; `npx expo-doctor` clean | Install packages abandoned for years, or ones that add native code you have not read the permissions of |
 | PRIVACY | Sentry `sendDefaultPii: false`, log forwarding off, `beforeSend` scrubbing anything with an e-mail/phone shape; no `console.log` of user data in any environment | Attach screenshots / session replay on screens with personal data without saying so in the privacy policy |
 | PRIVACY | Public config files (`google-services.json`, `GoogleService-Info.plist`) are fine to commit **only** with their API keys restricted in Google Cloud (Android: package + SHA-1/SHA-256 of the Play signing cert; iOS: bundle id) | Leave a Google API key unrestricted — it is billable and usable from anywhere |
+
+### The Firebase session
+
+Follow what Firebase documents for the SDK in use:
+
+- **Firebase JS SDK:** `initializeAuth` with `getReactNativePersistence(AsyncStorage)`, the only React Native persistence its [reference](https://firebase.google.com/docs/reference/js/auth) shows. AsyncStorage is not encrypted and React Native's [security guide](https://reactnative.dev/docs/security) advises against keeping tokens there, so this is an accepted risk limited to the SDK's own session: the app never copies the ID or refresh token anywhere else. Do not write a custom SecureStore adapter; Firebase documents none.
+- **React Native Firebase:** the native SDKs manage persistence and there is nothing to configure ([docs](https://rnfirebase.io/auth/usage)). Prefer it for a new Tier 2 app.
+- **Both:** an ID token lasts one hour, but a refresh token ends only when the account is deleted, disabled or has a major change such as a new password or e-mail, or when it is revoked. When a device is lost or an account is compromised, revoke on the server with the Admin SDK (`revokeRefreshTokens`), and check revocation (`verifyIdToken(token, true)`) on sensitive endpoints ([docs](https://firebase.google.com/docs/auth/admin/manage-sessions)).
 
 ## Tier 2 — apps with money, health, identity or a public API surface
 

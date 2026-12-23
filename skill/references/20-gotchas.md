@@ -4,7 +4,7 @@ chapter: 20
 tags: [gotchas, widgets, react-native, expo-router, firebase, supabase, tanstack, flashlist, gestures, reanimated, expo-ui, notifications, dates, eas, sentry, iap]
 applies_to: ["src/**", "app.config.ts", "eas.json"]
 related: [07-components-and-design-system.md, 09-navigation-expo-router.md, 10-state-and-data.md, 16-environments-builds-releases.md]
-last_updated: 2026-12-22
+last_updated: 2026-12-23
 ---
 
 # Library and platform gotchas
@@ -43,7 +43,7 @@ Each row cost a real bug in one of the apps. Apply the "Do"; never regress to th
 
 | Area | Do | Do not |
 | --- | --- | --- |
-| Auth persistence | `initializeAuth` + `getReactNativePersistence(AsyncStorage)` | `getAuth()` alone (no session on RN) |
+| Auth persistence | `initializeAuth` + `getReactNativePersistence(AsyncStorage)`, the documented exception to chapter 22's token storage rule | `getAuth()` alone (no session on RN) |
 | Google Sign-In | Native `@react-native-google-signin/google-signin` → idToken → `signInWithCredential`; web `expo-auth-session`; `iosUrlScheme` via config plugin; rebuild after plugin changes | `signInWithPopup`; browser OAuth on native Android |
 | Apple Sign-In | `expo-apple-authentication` + SHA-256 nonce (`expo-crypto`) → `OAuthProvider("apple.com")` | Omit the nonce |
 | Account deletion | Fresh session check → (Apple: reauth + revoke code) → wipe `users/{uid}/**` → `deleteUser` | Delete Auth before data; wipe on a stale session (data gone, account survives) |
@@ -156,7 +156,7 @@ Default: a library when the widget only shows content or opens the app; native w
 | --- | --- |
 | `SENTRY_AUTH_TOKEN` as an EAS `sensitive` variable | `secret` (never reaches local builds; the source-map upload then fails the build) |
 | `SENTRY_DISABLE_AUTO_UPLOAD=true` on device-only dev builds | Rely on `SENTRY_ALLOW_FAILURE` (read by nothing in `@sentry/react-native` 7.11) |
-| Local iOS builds | Install fastlane (`brew install fastlane`) and CocoaPods on the machine before `eas build --local --platform ios`; check the log's `App version` and `Git commit` before uploading | Expect `eas build --local` to bring its own tools: it fails with `spawn fastlane ENOENT` (the cloud images ship fastlane, the local machine does not) |
+| Install fastlane (`brew install fastlane`) and CocoaPods on the machine before `eas build --local --platform ios`; check the log's `App version` and `Git commit` before uploading | Expect `eas build --local` to bring its own tools: it fails with `spawn fastlane ENOENT` (the cloud images ship fastlane, the local machine does not) |
 | Production `eas` commands through a wrapper that loads the production EAS environment | Plain `eas … --profile production` with a dev `.env`; `eas env:exec` (drops `APP_ENV`, pipes stdio) |
 | `owner`/`projectId` written in `app.config.ts` | Read them from `.env` (EAS CLI does not) |
 | RevenueCat: App User ID = auth uid; production keys `appl_`/`goog_`; gate through one hook; unknown entitlement keeps current state | `test_` keys in production (fatal); map a failure to "not premium" (locks paying users out); call the SDK from screens; store premium in the database |

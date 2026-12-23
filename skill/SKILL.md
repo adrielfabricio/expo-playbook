@@ -87,7 +87,7 @@ npm run test:unit
 npm run check:unused                          # validate every hit
 ```
 
-Then: docs in sync, dead-code sweep, `[Unreleased]` changelog line when a user would notice, playbook feedback, and a wrap-up with the commit commands for the human. Details: [19-agent-workflow](references/19-agent-workflow.md).
+Then: docs in sync, dead-code sweep, `[Unreleased]` changelog line for a user-facing feature or a fix, playbook feedback, and a wrap-up with the commit commands for the human. Details: [19-agent-workflow](references/19-agent-workflow.md).
 
 ## Templates
 

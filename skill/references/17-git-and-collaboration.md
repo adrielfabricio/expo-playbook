@@ -4,7 +4,7 @@ chapter: 17
 tags: [git, commits, branches, releases, pull-requests, conventional-commits, multi-repo]
 applies_to: ["**"]
 related: [00-principles.md, 16-environments-builds-releases.md, 19-agent-workflow.md]
-last_updated: 2026-12-15
+last_updated: 2026-12-23
 ---
 
 # Git and collaboration
@@ -104,6 +104,7 @@ React Native 0.88 and React Native Firebase 27; expo-symbols added for the Andro
 - Before handing the commands, reread this section; do not reuse a commit plan written earlier (in a task list or a plan).
 
 - In a multi-repo workspace, a change touching two repositories is **two commits**, one per repository, and the side others depend on ships first (deploy the API/Worker or publish the site page before the app build that relies on it reaches the stores).
+- **The version belongs to the app.** `release/vX.Y.Z`, `chore(release): X.Y.Z` and the tag exist only in the app's repository. The API, the site and other companions do not follow its number: their branch, pull request and squash subject name what changed there, unless that repository versions itself, and then with its own number.
 - Attribution trailers follow the project's own rule when it has one.
 
 ## Pull requests

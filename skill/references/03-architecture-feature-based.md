@@ -4,7 +4,7 @@ chapter: 03
 tags: [architecture, feature-based, boundaries, eslint-plugin-boundaries, public-api, domain]
 applies_to: ["src/**", "eslint.arch.config.js"]
 related: [01-architecture-overview.md, 04-naming-and-files.md, 10-state-and-data.md, 15-tooling-and-config.md]
-last_updated: 2026-10-28
+last_updated: 2026-12-23
 ---
 
 # Feature-based architecture
@@ -94,11 +94,8 @@ Template: [`templates/feature-index.ts`](../templates/feature-index.ts).
 ```ts
 // src/features/tasks/index.ts
 
-/** Rendered by app/(tabs)/tasks.tsx. */
 export { default as TaskListScreen } from "./screens/task-list";
-/** Rendered by app/tasks/[id]/index.tsx. */
 export { default as TaskDetailScreen } from "./screens/task-detail";
-/** The home dashboard lists the user's open tasks. */
 export { useTaskSummaries } from "./hooks/use-task-summaries";
 ```
 

@@ -4,7 +4,7 @@ chapter: 19
 tags: [agents, definition-of-done, speckit, skills, plugins, workflow]
 applies_to: ["**"]
 related: [00-principles.md, 15-tooling-and-config.md, 17-git-and-collaboration.md, 18-documentation-system.md]
-last_updated: 2026-12-12
+last_updated: 2026-12-23
 ---
 
 # Agent workflow
@@ -33,7 +33,7 @@ Then:
 
 - **Docs in sync** — would `AGENTS.md`, the project's docs or the playbook mislead the next agent? Fix the canonical document in the same change ([`rules/keep-docs-in-sync.md`](../rules/keep-docs-in-sync.md)).
 - **Dead-code sweep** — change-local first, then repo-wide ([`rules/dead-code-sweep.md`](../rules/dead-code-sweep.md)).
-- **CHANGELOG** — a change a user or contributor would notice adds a line under `[Unreleased]`.
+- **CHANGELOG** — a user-facing feature (added, changed or removed) or a fix adds a line under `[Unreleased]`; nothing else does (chapter 16).
 - **Playbook feedback** — did the change teach something every app should do? Then improve the playbook in the same session (§ Improving the playbook).
 - **Wrap-up note** — what changed, docs touched, what was removed vs intentionally kept, anything untested on a device, and the exact commit commands for the human (one block per repository, the playbook included when it changed), written after rereading chapter 17 § Branches and § What one commit holds: one commit per change, the release commit apart.
 
@@ -80,11 +80,11 @@ Rules (always-on version: [`rules/speckit-policy.md`](../rules/speckit-policy.md
 
 ## Skills and plugins inventory
 
-Install each skill **once, at the narrowest scope that covers every project that needs it**. Copies of the same skill in several projects drift (two Spec Kit versions already coexist) and multiply context.
+Install each skill **once, at the narrowest scope that covers every project that needs it**. Copies of the same skill in several projects drift and multiply context.
 
 | Scope | What | How |
 | --- | --- | --- |
-| **User (all projects)** | Expo / EAS skills (`expo-router`, `expo-ui`, `building-native-ui`, `expo-upgrade`, `eas-app-stores`, `eas-workflows`, `expo-dev-client`, …) | Plugin `expo@claude-plugins-official` (source `expo/skills`), enabled in `~/.claude/settings.json` |
+| **User (all projects)** | Expo / EAS skills (`expo-router`, `expo-ui`, `expo-native-ui`, `expo-upgrade`, `eas-app-stores`, `eas-workflows`, `expo-dev-client`, …) | Plugin `expo@claude-plugins-official` (source `expo/skills`), enabled in `~/.claude/settings.json` |
 | User | `claude-md-improver` | Plugin `claude-md-management@claude-plugins-official` |
 | User | `react-native-best-practices` (Callstack), `git-commit`, `create-agentsmd`, `create-readme` | Skills CLI, global (`npx skills add <owner/repo> -g`) |
 | User | **expo-playbook** (this skill) and **expo-audit** | Symlinks `~/.claude/skills/expo-playbook` and `~/.claude/skills/expo-audit` → the playbook clone (`scripts/install.sh`) |

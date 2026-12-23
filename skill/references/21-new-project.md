@@ -4,7 +4,7 @@ chapter: 21
 tags: [bootstrap, new-project, checklist, templates]
 applies_to: ["**"]
 related: [01-architecture-overview.md, 15-tooling-and-config.md, 16-environments-builds-releases.md, 18-documentation-system.md, 19-agent-workflow.md]
-last_updated: 2026-12-10
+last_updated: 2026-12-23
 ---
 
 # Bootstrapping a new Expo app
@@ -23,7 +23,7 @@ A checklist that takes an empty folder to an app that already follows the playbo
 ## 2. Scaffold
 
 - [ ] `npx create-expo-app@latest` on the current SDK; move sources under `src/` (`src/app/`).
-- [ ] `.nvmrc` (24), `.prettierrc`, `.prettierignore`, `.editorconfig` from the templates.
+- [ ] `.nvmrc` with `24`; `.prettierrc`, `.prettierignore`, `.editorconfig` from the templates.
 - [ ] `tsconfig.json` from the template (strict + the four extras, `@/` alias).
 - [ ] `eslint.config.js` from the template; feature-based: `eslint.arch.config.js` + `eslint-plugin-boundaries`, `eslint-import-resolver-typescript`; verify `check:arch` fails on a deliberate violation.
 - [ ] `package.json` scripts from `templates/package.scripts.json`.
@@ -35,7 +35,7 @@ A checklist that takes an empty folder to an app that already follows the playbo
 
 - [ ] Theme folder with the canonical token names ([08](08-styling-and-theme.md#canonical-token-names)) and the navigation theme override.
 - [ ] i18n in `src/core/i18n/` with the locale files, typed keys, and the symmetric-keys test ([12](12-i18n.md)).
-- [ ] Monitoring: `sentryUtils`, `Sentry.init` with `sendDefaultPii: false`, `environment` from `getAppEnv()` ([13](13-errors-and-observability.md)).
+- [ ] Monitoring: `sentryUtils` with `init()` (`sendDefaultPii: false`, `environment` from `getAppEnv()`) and `wrapRoot()`, both used by the root layout ([13](13-errors-and-observability.md)).
 - [ ] Primitives from the canonical vocabulary as the app needs them: `Typography`, `Icon` (+ `GLYPHS`), `Touchable`, `Button`, `Screen`, `ScreenState`, `Dialog` + `useDialogStore` + `DialogHost`, `toastUtils` ([07](07-components-and-design-system.md)).
 - [ ] Root layout: fonts + splash gate, `import "@/core/i18n"`, `unstable_settings.anchor`, gesture root, sheet provider, hosts, auth gate if there are accounts, `startAppFocusSync()` with TanStack Query.
 - [ ] Data layer door + `no-restricted-imports` for the SDK.

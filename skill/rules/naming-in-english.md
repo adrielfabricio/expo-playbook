@@ -21,6 +21,7 @@ No mixing, at any level, from the first commit — renaming a column after data 
 | i18n **values** | `"settings.notifications.title": "Notificações"` |
 | Published legal pages | privacy policy, terms, support |
 | Store release notes | the "What's new" text in `docs/release-notes.md` |
+| Store listing | the per-locale text in `docs/store-listing.md` |
 
 Their file names, and the English text around them, stay English.
 
