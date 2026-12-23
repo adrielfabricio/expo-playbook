@@ -78,6 +78,7 @@ const FIXES = {
 	"eas.appEnv": `Give every EAS build profile \`env.APP_ENV\` (and \`SENTRY_ENVIRONMENT\`), as in ${TEMPLATES}/eas.json.`,
 	changelog: `Add CHANGELOG.md from ${TEMPLATES}/CHANGELOG.md.`,
 	"wiring.import": "Add `@~/.claude/skills/expo-playbook/rules/all.md` to CLAUDE.md (template: CLAUDE.template.md).",
+	"wiring.constitution": `Add what is missing from ${TEMPLATES}/constitution.md (the expo-playbook skill as source of principles, the Constitution Check), keeping the project's own principles.`,
 	"agents.deviations": "Add `## Doc map` and `## Deviations from the playbook` to AGENTS.md (templates: AGENTS.*.md).",
 	"rules.copies": "Delete the listed rule copies; move any project-specific rows into AGENTS.md § Doc map.",
 	"skills.copies": "Remove the copied skills from the repository; install them once at user level (ch. 19).",
@@ -228,6 +229,10 @@ record("16", "changelog", existsSync(join(ROOT, "CHANGELOG.md")) ? "pass" : "war
 // ---------------------------------------------------------------- agent wiring
 const claudeMd = readText(join(ROOT, "CLAUDE.md")) ?? "";
 record("18", "wiring.import", claudeMd.includes("expo-playbook/rules/all.md") ? "pass" : "warn", "CLAUDE.md imports the playbook rules");
+const specifyDir = [ROOT, dirname(ROOT), dirname(dirname(ROOT))].map((dir) => join(dir, ".specify")).find(existsSync);
+const constitution = specifyDir ? readText(join(specifyDir, "memory", "constitution.md")) ?? "" : null;
+const constitutionGaps = constitution === null ? [] : [["expo-playbook", "no reference to expo-playbook"], ["Constitution Check", "no Constitution Check section"]].filter(([text]) => !constitution.includes(text)).map(([, gap]) => gap);
+record("19", "wiring.constitution", constitution === null ? "n/a" : constitutionGaps.length ? "warn" : "pass", "Speckit constitution points to the playbook", constitutionGaps);
 const agentsMd = readText(join(ROOT, "AGENTS.md")) ?? "";
 record("18", "agents.deviations", /##\s+Deviations/i.test(agentsMd) ? "pass" : "warn", "AGENTS.md has a Deviations section");
 const rulesDir = join(ROOT, ".claude", "rules");

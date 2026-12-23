@@ -72,11 +72,19 @@ Rules (always-on version: [`rules/speckit-policy.md`](../rules/speckit-policy.md
 
 - **No git integration.** Speckit never creates or switches branches, never commits. Feature identity is `.specify/feature.json` (`feature_directory`) and `specs/NNN-slug/`. Git hooks in `.specify/extensions.yml` stay `enabled: false` (or the git extension is removed).
 - **Order:** `speckit-constitution` → `speckit-specify` → `speckit-clarify` → `speckit-plan` → `speckit-tasks` → `speckit-implement`, with `speckit-analyze` / `speckit-checklist` / `speckit-converge` as checks along the way.
-- **Constitution:** the playbook plus the project's `AGENTS.md` and ADRs play that role. The constitution file points to them instead of restating them; the plan's Constitution Check checks against them.
+- **Constitution:** the playbook plus the project's `AGENTS.md` and ADRs play that role. The constitution file points to them instead of restating them; the plan's Constitution Check checks against them (§ The constitution).
 - **Spec sizing:** one spec per item of the project's build order or backlog. A spec that sprouts sub-features is split, not widened.
 - **Implementation** runs the repository's own Definition of Done and always-on rules.
 - **Nothing from Speckit leaks** into code, comments, identifiers, config or committed docs.
 - Keep the Spec Kit version aligned across workspaces; upgrade it deliberately with the CLI.
+
+### The constitution
+
+`CLAUDE.md` loads the playbook in every session; `.specify/memory/constitution.md` makes the Speckit commands check a plan against it. A project that uses Speckit has both.
+
+- **New project:** copy [`templates/constitution.md`](../templates/constitution.md) and fill the project's name, principles and dates.
+- **Existing constitution:** compare it with the template before the first Speckit command of a session. It needs three things: the `expo-playbook` skill as the source of principles, the precedence order, and the Constitution Check items. Add only what is missing, keep the project's own principles, update its version and amendment date, and list the edit in the wrap-up. When nothing is missing, change nothing.
+- **A principle that repeats or contradicts the playbook:** do not delete it. Show it to the human, who decides between a pointer to the playbook and a deviation in `AGENTS.md`.
 
 ## Skills and plugins inventory
 

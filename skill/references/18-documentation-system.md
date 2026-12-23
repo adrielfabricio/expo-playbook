@@ -4,7 +4,7 @@ chapter: 18
 tags: [docs, agents-md, claude-md, adr, frontmatter, changelog, workspace]
 applies_to: ["AGENTS.md", "CLAUDE.md", "docs/**", "README.md", ".claude/rules/**"]
 related: [00-principles.md, 16-environments-builds-releases.md, 19-agent-workflow.md]
-last_updated: 2026-12-12
+last_updated: 2026-12-23
 ---
 
 # Documentation system
@@ -38,6 +38,8 @@ Every project that uses the playbook says so in its `CLAUDE.md`, so each session
   - when to load the skill: before planning, writing or reviewing app code, once per session, reading only the chapters its lookup table names;
   - which chapters bind the repositories that are not the app: 16 for releases and store texts, 17 for git, and 18 for docs; the code chapters bind only the app;
   - that a convention which should hold for every app goes into the playbook itself (chapter 19 § Improving the playbook), not into a copy in the workspace.
+
+Where Speckit is used, `.specify/memory/constitution.md` names the playbook too (chapter 19 § The constitution).
 
 The reference is never a copy: a project does not paste chapters or rules into its own files.
 

@@ -91,7 +91,7 @@ Then: docs in sync, dead-code sweep, `[Unreleased]` changelog line for a user-fa
 
 ## Templates
 
-[`templates/`](templates/): `CLAUDE.template.md`, `AGENTS.layered.md`, `AGENTS.feature-based.md`, `tsconfig.json`, `eslint.config.js`, `eslint.arch.config.js`, `.prettierrc`, `.prettierignore`, `.editorconfig`, `package.scripts.json`, `app.config.ts`, `eas.json`, `feature-index.ts`, `adr.md`, `CHANGELOG.md`, `release-notes.md`, `store-listing.md`.
+[`templates/`](templates/): `CLAUDE.template.md`, `AGENTS.layered.md`, `AGENTS.feature-based.md`, `tsconfig.json`, `eslint.config.js`, `eslint.arch.config.js`, `.prettierrc`, `.prettierignore`, `.editorconfig`, `package.scripts.json`, `app.config.ts`, `eas.json`, `feature-index.ts`, `adr.md`, `CHANGELOG.md`, `release-notes.md`, `store-listing.md`, `constitution.md` (Speckit).
 
 ## Maintaining the playbook
 

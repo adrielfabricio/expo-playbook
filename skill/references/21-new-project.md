@@ -46,7 +46,7 @@ A checklist that takes an empty folder to an app that already follows the playbo
 - [ ] `CLAUDE.md` from the template — includes `@~/.claude/skills/expo-playbook/rules/all.md`. Approve the external import the first time Claude Code asks.
 - [ ] `AGENTS.md` from the matching template; fill stack, architecture, doc map, deviations (none yet).
 - [ ] Stack skills only (Firebase / Supabase / Drizzle) at project scope; Expo skills come from the user-level plugin ([19](19-agent-workflow.md#skills-and-plugins-inventory)).
-- [ ] Speckit (`specify init`) at the right level, git extension disabled; constitution pointing to the playbook + `AGENTS.md`.
+- [ ] Speckit (`specify init`) at the right level, git extension disabled; `.specify/memory/constitution.md` from the template ([19](19-agent-workflow.md#the-constitution)).
 - [ ] `docs/adr/` with the index; ADR-001 records the architecture choice and the data source.
 - [ ] `CHANGELOG.md`, `docs/release-notes.md` and `docs/store-listing.md` from the templates.
 - [ ] Before the first store submission: the preview video and the Play promo, edited as [chapter 23](23-store-preview-video.md) describes (never a raw screen recording).
