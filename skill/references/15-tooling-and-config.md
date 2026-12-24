@@ -72,6 +72,8 @@ Flat config (`eslint.config.js`) on `eslint-config-expo/flat` — never `.eslint
 
 Feature-based apps add `eslint.arch.config.js` (boundaries + `import/no-cycle` + `no-unknown-files`), run by `check:arch`. Templates: [`templates/eslint.config.js`](../templates/eslint.config.js), [`templates/eslint.arch.config.js`](../templates/eslint.arch.config.js).
 
+`eslint-plugin-boundaries` 7 prints a notice asking to replace `mode: "full"` with `partialMatch: false`. **Keep `mode: "full"`**: with these patterns the replacement matched no file, so every import passed and the gate looked green. Whatever changes in this file, confirm that a deliberate violation still fails.
+
 Exceptions live in the config file, scoped by `files`, never in inline `eslint-disable` comments.
 
 ## app.json / app.config.ts experiments

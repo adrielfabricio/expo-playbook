@@ -6,6 +6,7 @@ All notable changes to the expo-playbook. Format based on [Keep a Changelog](htt
 
 ### Added
 
+- `check:arch` (chapter 15): keep `mode: "full"` in the boundaries config; the `partialMatch: false` that the plugin suggests matched no file and left the gate inert.
 - Speckit constitution (chapter 19, `rules/speckit-policy.md`, `templates/constitution.md`): it names the playbook as the source of principles and lists what a plan is checked against; an agent compares an existing one with the template and adds only what is missing, and `/expo-audit` reports the gap (`wiring.constitution`).
 - Rules that disagreed now have one answer: the Firebase JS SDK session stays in AsyncStorage as Firebase documents, with its risk and revocation written down (chapters 20, 22); no inline `eslint-disable` (chapter 06, `rules/core.md`); the root layout reaches Sentry through `sentryUtils.init()` and `wrapRoot()` (chapter 13); `runMutationUtils` is the one util that may import a store (chapter 02); an app's `CHANGELOG.md` holds only user-facing features and fixes (chapters 16, 19, `rules/core.md`).
 - Audit cleanup: `/expo-audit` and the `feature-index.ts` template no longer ask for a comment on each barrel export, which chapters 03, 04 and 06 forbid (check `barrels.no-comments`); the fastlane row of chapter 20 sits under "Do"; stale pointers and names fixed in chapters 10, 12, 19, 21 and 23.
